@@ -29,7 +29,7 @@ export function Avatar({ name, path, size = 'md', online = false }: Props) {
       ) : (
         <span
           aria-hidden
-          className="grid size-full place-items-center rounded-full bg-sunken font-semibold text-muted"
+          className="grid size-full place-items-center rounded-full bg-line font-semibold text-muted"
         >
           {initials(name)}
         </span>

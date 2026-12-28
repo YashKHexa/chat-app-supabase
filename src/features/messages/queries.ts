@@ -56,3 +56,7 @@ export function oldestFirst(data: Pages | undefined): Message[] {
   const byId = new Map(data?.pages.flat().map((message) => [message.id, message]))
   return [...byId.values()].reverse()
 }
+
+/** Two messages from the same person in the same minute. */
+export const isSameBurst = (a: Message, b: Message) =>
+  a.sender_id === b.sender_id && a.created_at.slice(0, 16) === b.created_at.slice(0, 16)

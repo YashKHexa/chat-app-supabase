@@ -5,7 +5,7 @@ import { formatDay } from '../../lib/format'
 import type { Conversation, PersonSummary } from '../../lib/types'
 import { useMe } from '../auth/session'
 import { MessageItem } from './MessageItem'
-import { oldestFirst, useMessages } from './queries'
+import { isSameBurst, oldestFirst, useMessages } from './queries'
 import { useJumpToMessage } from './useJumpToMessage'
 import { useLoadOlder } from './useLoadOlder'
 import { useMarkRead } from './useMarkRead'
@@ -51,6 +51,7 @@ export function MessageList({ conversation, people, outgoingCount, children }: P
         <ol aria-label="Messages">
           {messages.map((message, i) => {
             const previous = messages[i - 1]
+            const next = messages[i + 1]
             const day = formatDay(message.created_at)
             const newDay = !previous || formatDay(previous.created_at) !== day
             return (
@@ -64,6 +65,7 @@ export function MessageList({ conversation, people, outgoingCount, children }: P
                   mine={message.sender_id === me.id}
                   showSender={conversation.type === 'group'}
                   first={newDay || previous.sender_id !== message.sender_id}
+                  showTime={!next || !isSameBurst(message, next)}
                 />
               </Fragment>
             )

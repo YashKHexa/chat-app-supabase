@@ -16,12 +16,14 @@ interface Props {
   showSender: boolean
   /** The first of several messages in a row from the same person. */
   first: boolean
+  showTime: boolean
 }
 
-export function MessageItem({ message, sender, mine, showSender, first }: Props) {
+export function MessageItem({ message, sender, mine, showSender, first, showTime }: Props) {
   const [mode, setMode] = useState<'view' | 'edit' | 'delete'>('view')
   const name = sender?.display_name ?? 'Deleted user'
   const withSender = showSender && !mine
+  const edited = !!message.edited_at && !message.deleted_at
   const done = () => setMode('view')
 
   return (
@@ -48,10 +50,12 @@ export function MessageItem({ message, sender, mine, showSender, first }: Props)
         ) : (
           <MessageBubble message={message} mine={mine} />
         )}
-        <span className="px-1 text-xs text-muted">
-          <time dateTime={message.created_at}>{formatTime(message.created_at)}</time>
-          {message.edited_at && !message.deleted_at && ' · Edited'}
-        </span>
+        {(showTime || edited) && (
+          <span className="px-1 text-xs text-muted">
+            <time dateTime={message.created_at}>{formatTime(message.created_at)}</time>
+            {edited && ' · Edited'}
+          </span>
+        )}
         {mode === 'delete' && <DeletePrompt message={message} onDone={done} />}
       </div>
       {mine && !message.deleted_at && mode === 'view' && (
