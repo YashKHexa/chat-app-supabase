@@ -1,0 +1,76 @@
+@import 'tailwindcss';
+
+/* Colours are CSS variables so light and dark share one set of utility classes. */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: #f6a821;
+  --color-accent-hover: #ffb93d;
+  --color-on-accent: #17191e;
+  --color-own: var(--own);
+  --color-danger: var(--danger);
+  --color-online: var(--online);
+}
+
+:root {
+  color-scheme: light dark;
+  --bg: #f4f5f7;
+  --surface: #ffffff;
+  --sunken: #eceef1;
+  --line: #dde0e5;
+  --ink: #17191e;
+  --muted: #5b6270;
+  --own: #fde7bd;
+  --danger: #b42318;
+  --online: #1e8e5a;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #101216;
+    --surface: #181b20;
+    --sunken: #23272e;
+    --line: #2d323a;
+    --ink: #eceef2;
+    --muted: #9ba2af;
+    --own: #4b3811;
+    --danger: #ff8f80;
+    --online: #43c384;
+  }
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-bg text-ink antialiased;
+    overscroll-behavior: none;
+  }
+  button:not(:disabled),
+  [role='button'] {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+  dialog::backdrop {
+    background: rgb(0 0 0 / 0.5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
