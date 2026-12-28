@@ -1,5 +1,6 @@
 import { X } from 'lucide-react'
-import type { PersonSummary } from '../../lib/types'
+import { Button } from '@/components/ui/button'
+import type { PersonSummary } from '@/lib/types'
 
 interface Props {
   people: PersonSummary[]
@@ -11,16 +12,17 @@ export function SelectedPeople({ people, onRemove }: Props) {
   return (
     <ul className="flex flex-wrap gap-2" aria-label="Selected people">
       {people.map((person) => (
-        <li key={person.id}>
-          <button
-            type="button"
-            onClick={() => onRemove(person)}
+        <li key={person.id} className="max-w-full">
+          <Button
+            variant="secondary"
+            size="sm"
+            className="max-w-full"
             aria-label={`Remove ${person.display_name}`}
-            className="flex h-9 items-center gap-1.5 rounded-full bg-muted pr-2 pl-3 text-sm"
+            onClick={() => onRemove(person)}
           >
-            {person.display_name}
-            <X className="size-4" aria-hidden />
-          </button>
+            <span className="truncate">{person.display_name}</span>
+            <X data-icon="inline-end" />
+          </Button>
         </li>
       ))}
     </ul>

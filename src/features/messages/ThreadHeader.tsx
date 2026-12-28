@@ -1,12 +1,12 @@
 import { ArrowLeft, Info } from 'lucide-react'
 import { useState } from 'react'
 import { useNavigate } from 'react-router'
-import { Avatar } from '../../components/Avatar'
-import { IconButton } from '../../components/IconButton'
-import { formatLastSeen } from '../../lib/format'
-import type { Conversation } from '../../lib/types'
-import { ConversationDialog } from '../conversations/ConversationDialog'
-import { useOnlineUsers } from '../presence/online'
+import { IconButton } from '@/components/IconButton'
+import { UserAvatar } from '@/components/UserAvatar'
+import { ConversationDialog } from '@/features/conversations/ConversationDialog'
+import { useOnlineUsers } from '@/features/presence/online'
+import { formatLastSeen } from '@/lib/format'
+import type { Conversation } from '@/lib/types'
 
 interface Props {
   conversation: Conversation
@@ -29,19 +29,21 @@ export function ThreadHeader({ conversation, memberCount }: Props) {
   return (
     <header className="flex items-center gap-3 border-b bg-card p-2 md:pl-4">
       <IconButton label="Back to chats" className="md:hidden" onClick={() => void navigate('/')}>
-        <ArrowLeft className="size-5" />
+        <ArrowLeft />
       </IconButton>
-      <Avatar name={title} path={conversation.avatar_path} online={isOnline} />
+      <UserAvatar name={title} path={conversation.avatar_path} online={isOnline} />
       <div className="min-w-0 flex-1">
         <h2 className="truncate font-semibold">{title}</h2>
-        <p className="truncate text-sm text-muted-foreground">{status}</p>
+        <p className="min-h-5 truncate text-sm text-muted-foreground">{status}</p>
       </div>
       <IconButton label="Chat details" onClick={() => setShowDetails(true)}>
-        <Info className="size-5" />
+        <Info />
       </IconButton>
-      {showDetails && (
-        <ConversationDialog conversation={conversation} onClose={() => setShowDetails(false)} />
-      )}
+      <ConversationDialog
+        conversation={conversation}
+        open={showDetails}
+        onClose={() => setShowDetails(false)}
+      />
     </header>
   )
 }

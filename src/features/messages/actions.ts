@@ -1,8 +1,8 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { errorMessage } from '../../lib/errors'
-import { supabase } from '../../lib/supabase'
-import { toast } from '../../lib/toast'
-import type { Message } from '../../lib/types'
+import { errorMessage } from '@/lib/errors'
+import { supabase } from '@/lib/supabase'
+import { toast } from '@/components/ui/toast'
+import type { Message } from '@/lib/types'
 import { saveMessage } from './queries'
 
 export function useEditMessage(message: Message) {
@@ -17,7 +17,7 @@ export function useEditMessage(message: Message) {
     },
     onSuccess: (_result, body) =>
       saveMessage(queryClient, { ...message, body, edited_at: new Date().toISOString() }),
-    onError: (error) => toast(errorMessage(error)),
+    onError: (error) => toast.add({ title: errorMessage(error), type: 'error' }),
   })
 }
 
@@ -37,6 +37,6 @@ export function useDeleteMessage(message: Message) {
         attachments: [],
         deleted_at: new Date().toISOString(),
       }),
-    onError: (error) => toast(errorMessage(error)),
+    onError: (error) => toast.add({ title: errorMessage(error), type: 'error' }),
   })
 }

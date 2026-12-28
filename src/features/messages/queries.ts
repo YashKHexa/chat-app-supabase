@@ -1,6 +1,6 @@
 import { useInfiniteQuery, type InfiniteData, type QueryClient } from '@tanstack/react-query'
-import { supabase } from '../../lib/supabase'
-import type { Message } from '../../lib/types'
+import { supabase } from '@/lib/supabase'
+import type { Message } from '@/lib/types'
 
 const PAGE = 50
 export const MESSAGE_COLUMNS =

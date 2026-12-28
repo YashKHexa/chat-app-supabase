@@ -1,6 +1,6 @@
 import type { RealtimeChannel } from '@supabase/supabase-js'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { joinChannel } from '../realtime/channel'
+import { joinChannel } from '@/features/realtime/channel'
 
 const SEND_EVERY = 2000
 const SHOW_FOR = 4000

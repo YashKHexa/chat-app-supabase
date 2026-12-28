@@ -1,15 +1,15 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { errorMessage } from '../../lib/errors'
-import { supabase } from '../../lib/supabase'
-import { toast } from '../../lib/toast'
-import type { MemberRole } from '../../lib/types'
+import { errorMessage } from '@/lib/errors'
+import { supabase } from '@/lib/supabase'
+import { toast } from '@/components/ui/toast'
+import type { MemberRole } from '@/lib/types'
 
 /** Runs a change, shows any error, then refreshes the chat list and members. */
 function useAction<Input, Output>(run: (input: Input) => Promise<Output>) {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: run,
-    onError: (error) => toast(errorMessage(error)),
+    onError: (error) => toast.add({ title: errorMessage(error), type: 'error' }),
     onSettled: () =>
       Promise.all([
         queryClient.invalidateQueries({ queryKey: ['conversations'] }),

@@ -1,23 +1,32 @@
-import { Download, FileText } from 'lucide-react'
-import { formatSize } from '../../../lib/format'
-import type { Attachment } from '../../../lib/types'
+import { FileText } from 'lucide-react'
+import {
+  Attachment,
+  AttachmentContent,
+  AttachmentDescription,
+  AttachmentMedia,
+  AttachmentTitle,
+  AttachmentTrigger,
+} from '@/components/ui/attachment'
+import { formatSize } from '@/lib/format'
+import type { Attachment as FileInfo } from '@/lib/types'
 import { useFileUrl } from './useFileUrl'
 
-export function FileAttachment({ attachment }: { attachment: Attachment }) {
+export function FileAttachment({ attachment }: { attachment: FileInfo }) {
   const { data: url, isError } = useFileUrl(attachment.path, attachment.name)
   return (
-    <a
-      href={url}
-      className="flex max-w-full items-center gap-3 rounded-xl border bg-card p-3"
-    >
-      <FileText className="size-6 shrink-0 text-muted-foreground" aria-hidden />
-      <span className="min-w-0 flex-1">
-        <span className="block truncate font-medium">{attachment.name}</span>
-        <span className="block text-sm text-muted-foreground">
+    <Attachment state={isError ? 'error' : 'done'}>
+      <AttachmentMedia>
+        <FileText />
+      </AttachmentMedia>
+      <AttachmentContent>
+        <AttachmentTitle>{attachment.name}</AttachmentTitle>
+        <AttachmentDescription>
           {isError ? 'No longer available' : formatSize(attachment.size)}
-        </span>
-      </span>
-      {url && <Download className="size-5 shrink-0 text-muted-foreground" aria-label="Download" />}
-    </a>
+        </AttachmentDescription>
+      </AttachmentContent>
+      {url && (
+        <AttachmentTrigger render={<a href={url} aria-label={`Download ${attachment.name}`} />} />
+      )}
+    </Attachment>
   )
 }

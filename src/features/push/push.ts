@@ -1,4 +1,4 @@
-import { supabase } from '../../lib/supabase'
+import { supabase } from '@/lib/supabase'
 
 const publicKey = import.meta.env.VITE_VAPID_PUBLIC_KEY
 

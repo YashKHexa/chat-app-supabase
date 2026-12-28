@@ -10,7 +10,7 @@ export function useLoadOlder(query: ReturnType<typeof useMessages>) {
     if (!top.current || !hasNextPage || isFetchingNextPage) return
     const observer = new IntersectionObserver(
       ([entry]) => entry.isIntersecting && void fetchNextPage(),
-      { root: top.current.closest('[data-scroller]'), rootMargin: '400px' },
+      { root: top.current.parentElement, rootMargin: '400px' },
     )
     observer.observe(top.current)
     return () => observer.disconnect()

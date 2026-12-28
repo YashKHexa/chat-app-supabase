@@ -1,6 +1,6 @@
-import { supabase } from '../../../lib/supabase'
-import { toast } from '../../../lib/toast'
-import type { Attachment } from '../../../lib/types'
+import { supabase } from '@/lib/supabase'
+import { toast } from '@/components/ui/toast'
+import type { Attachment } from '@/lib/types'
 
 const MAX_FILES = 10
 const MAX_BYTES = 25 * 1024 * 1024
@@ -82,6 +82,6 @@ export function addFiles(current: File[], added: Iterable<File>): File[] {
     next.length > MAX_FILES
       ? `You can send up to ${MAX_FILES} files at once.`
       : files.map(fileProblem).find(Boolean)
-  if (problem) toast(problem)
+  if (problem) toast.add({ title: problem, type: 'error' })
   return next.slice(0, MAX_FILES)
 }

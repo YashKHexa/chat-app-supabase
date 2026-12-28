@@ -1,4 +1,5 @@
-import type { Attachment } from '../../../lib/types'
+import { Skeleton } from '@/components/ui/skeleton'
+import type { Attachment } from '@/lib/types'
 import { FileAttachment } from './FileAttachment'
 import { useFileUrl } from './useFileUrl'
 
@@ -14,6 +15,7 @@ export function ImageAttachment({ attachment }: { attachment: Attachment }) {
     aspectRatio: `${width} / ${height}`,
     width: Math.min(MAX_SIDE, (MAX_SIDE * width) / height),
   }
+  if (!url) return <Skeleton style={size} className="max-w-full rounded-xl" />
   return (
     <a
       href={url}
@@ -22,9 +24,7 @@ export function ImageAttachment({ attachment }: { attachment: Attachment }) {
       style={size}
       className="block max-w-full overflow-hidden rounded-xl bg-muted"
     >
-      {url && (
-        <img src={url} alt={attachment.name} loading="lazy" className="size-full object-cover" />
-      )}
+      <img src={url} alt={attachment.name} loading="lazy" className="size-full object-cover" />
     </a>
   )
 }

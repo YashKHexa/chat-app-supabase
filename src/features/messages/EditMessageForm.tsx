@@ -1,5 +1,11 @@
 import { useState } from 'react'
-import type { Message } from '../../lib/types'
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupTextarea,
+} from '@/components/ui/input-group'
+import type { Message } from '@/lib/types'
 import { useEditMessage } from './actions'
 import { isSendKey } from './keys'
 
@@ -14,8 +20,8 @@ export function EditMessageForm({ message, onDone }: { message: Message; onDone:
   }
 
   return (
-    <div className="grid gap-2">
-      <textarea
+    <InputGroup className="w-80 max-w-full">
+      <InputGroupTextarea
         autoFocus
         aria-label="Edit message"
         value={text}
@@ -28,16 +34,21 @@ export function EditMessageForm({ message, onDone }: { message: Message; onDone:
             save()
           }
         }}
-        className="field-sizing-content max-h-60 w-80 max-w-full resize-none rounded-2xl border bg-card px-3.5 py-2"
+        className="max-h-60 min-h-11 md:text-base"
       />
-      <span className="flex justify-end gap-4 px-1 text-sm font-medium">
-        <button type="button" onClick={onDone}>
+      <InputGroupAddon align="block-end" className="justify-end">
+        <InputGroupButton size="sm" onClick={onDone}>
           Cancel
-        </button>
-        <button type="button" onClick={save} disabled={!body || edit.isPending}>
+        </InputGroupButton>
+        <InputGroupButton
+          size="sm"
+          variant="default"
+          disabled={!body || edit.isPending}
+          onClick={save}
+        >
           Save
-        </button>
-      </span>
-    </div>
+        </InputGroupButton>
+      </InputGroupAddon>
+    </InputGroup>
   )
 }

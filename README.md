@@ -37,6 +37,7 @@ Both need the local stack running.
 ```
 public/                icon, app manifest, service worker
 src/components/        shared building blocks
+src/components/ui/     shadcn components, set to Konvo's sizes and colours
 src/layout/            page frame
 src/features/          one folder per feature
 src/lib/               Supabase client, types, formatting

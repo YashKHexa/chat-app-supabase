@@ -1,13 +1,16 @@
-import { Field } from '../../components/Field'
+import { TextField } from '@/components/TextField'
+import { profileError } from './queries'
 
 interface Props {
   value: string
   onChange: (value: string) => void
+  /** Why the last save failed. */
+  error: unknown
 }
 
-export function UsernameField({ value, onChange }: Props) {
+export function UsernameField({ value, onChange, error }: Props) {
   return (
-    <Field
+    <TextField
       label="Username"
       value={value}
       onChange={(event) => onChange(event.target.value.toLowerCase().replace(/[^a-z0-9_]/g, ''))}
@@ -18,6 +21,7 @@ export function UsernameField({ value, onChange }: Props) {
       minLength={3}
       maxLength={24}
       hint="People find you by this. Lowercase letters, numbers and underscores."
+      error={profileError(error)}
     />
   )
 }

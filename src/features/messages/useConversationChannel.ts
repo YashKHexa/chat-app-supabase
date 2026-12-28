@@ -1,7 +1,7 @@
 import { useQueryClient } from '@tanstack/react-query'
 import { useEffect } from 'react'
-import type { Message } from '../../lib/types'
-import { joinChannel } from '../realtime/channel'
+import type { Message } from '@/lib/types'
+import { joinChannel } from '@/features/realtime/channel'
 import { saveMessage } from './queries'
 
 /** Live messages and member changes for the open conversation. */

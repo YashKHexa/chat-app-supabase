@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
-import { supabase } from '../../lib/supabase'
-import type { Conversation, Message } from '../../lib/types'
+import { supabase } from '@/lib/supabase'
+import type { Conversation, Message } from '@/lib/types'
 
 /** Marks messages as read, but only while the person is actually looking at the chat. */
 export function useMarkRead(conversation: Conversation, newest: Message | undefined) {

@@ -1,12 +1,12 @@
 import { Settings, SquarePen } from 'lucide-react'
 import { useState } from 'react'
 import { useNavigate } from 'react-router'
-import { IconButton } from '../../components/IconButton'
-import { LoadError } from '../../components/LoadError'
-import { SearchInput } from '../../components/SearchInput'
-import { Spinner } from '../../components/Spinner'
-import { useDebounced } from '../../lib/useDebounced'
-import { SearchResults } from '../search/SearchResults'
+import { IconButton } from '@/components/IconButton'
+import { LoadError } from '@/components/LoadError'
+import { RowSkeletons } from '@/components/RowSkeletons'
+import { SearchInput } from '@/components/SearchInput'
+import { SearchResults } from '@/features/search/SearchResults'
+import { useDebounced } from '@/lib/useDebounced'
 import { ConversationList } from './ConversationList'
 import { NewChatDialog } from './NewChatDialog'
 import { useConversations } from './queries'
@@ -26,27 +26,27 @@ export function Sidebar() {
         <img src="/favicon.svg" alt="" className="size-8" />
         <h1 className="flex-1 text-lg font-semibold tracking-tight">Konvo</h1>
         <IconButton label="Settings" onClick={() => void navigate('/settings')}>
-          <Settings className="size-5" />
+          <Settings />
         </IconButton>
         <IconButton label="New chat" onClick={() => setCreating(true)}>
-          <SquarePen className="size-5" />
+          <SquarePen />
         </IconButton>
       </header>
-      <div className="px-3 pb-2">
+      <div className="px-3 pb-3">
         <SearchInput label="Search messages" value={text} onChange={setText} />
       </div>
-      <nav aria-label="Chats" className="min-h-0 flex-1 overflow-y-auto pb-4">
+      <nav aria-label="Chats" className="flex min-h-0 flex-1 flex-col overflow-y-auto px-2 pb-4">
         {isPending ? (
-          <Spinner label="Loading chats" />
+          <RowSkeletons label="Loading chats" count={6} />
         ) : !conversations ? (
-          <LoadError onRetry={() => void refetch()}>Your chats could not be loaded.</LoadError>
+          <LoadError title="Your chats could not be loaded" onRetry={() => void refetch()} />
         ) : text && query ? (
           <SearchResults query={query} conversations={conversations} onOpen={() => setText('')} />
         ) : (
           <ConversationList conversations={conversations} onStart={() => setCreating(true)} />
         )}
       </nav>
-      {creating && <NewChatDialog onClose={() => setCreating(false)} />}
+      <NewChatDialog open={creating} onClose={() => setCreating(false)} />
     </div>
   )
 }

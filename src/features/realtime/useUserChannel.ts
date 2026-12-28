@@ -1,7 +1,7 @@
 import { useQueryClient } from '@tanstack/react-query'
 import { useEffect } from 'react'
 import { matchPath, useNavigate } from 'react-router'
-import { toast } from '../../lib/toast'
+import { toast } from '@/components/ui/toast'
 import { joinChannel } from './channel'
 
 /** Keeps the chat list up to date and reacts to being removed from a group. */
@@ -29,7 +29,7 @@ export function useUserChannel(userId: string) {
             const open = matchPath('/c/:id', window.location.pathname)?.params.id
             if (open === id) {
               void navigate('/', { replace: true })
-              toast('You are no longer in that group.')
+              toast.add({ title: 'You are no longer in that group.', type: 'info' })
             }
             queryClient.removeQueries({ queryKey: ['messages', id] })
             queryClient.removeQueries({ queryKey: ['members', id] })

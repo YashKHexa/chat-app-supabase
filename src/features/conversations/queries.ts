@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
-import { supabase } from '../../lib/supabase'
-import type { Conversation, Member, PersonSummary } from '../../lib/types'
+import { supabase } from '@/lib/supabase'
+import type { Conversation, Member, PersonSummary } from '@/lib/types'
 
 export function useConversations() {
   return useQuery({

@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react'
-import { joinChannel } from '../realtime/channel'
+import { joinChannel } from '@/features/realtime/channel'
 import { OnlineContext } from './online'
 import { useLastSeen } from './useLastSeen'
 

@@ -1,8 +1,8 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { errorMessage } from '../../lib/errors'
-import { supabase } from '../../lib/supabase'
-import type { Profile } from '../../lib/types'
-import { useMe } from '../auth/session'
+import { errorMessage } from '@/lib/errors'
+import { supabase } from '@/lib/supabase'
+import type { Profile } from '@/lib/types'
+import { useMe } from '@/features/auth/session'
 
 export function useProfile(userId: string | undefined) {
   return useQuery({

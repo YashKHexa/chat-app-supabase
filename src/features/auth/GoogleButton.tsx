@@ -1,8 +1,8 @@
 import { useState } from 'react'
-import { Button } from '../../components/Button'
-import { errorMessage } from '../../lib/errors'
-import { supabase } from '../../lib/supabase'
-import { toast } from '../../lib/toast'
+import { BusyButton } from '@/components/BusyButton'
+import { toast } from '@/components/ui/toast'
+import { errorMessage } from '@/lib/errors'
+import { supabase } from '@/lib/supabase'
 import { GoogleLogo } from './GoogleLogo'
 
 export function GoogleButton() {
@@ -15,15 +15,15 @@ export function GoogleButton() {
       options: { redirectTo: `${window.location.origin}/auth/callback` },
     })
     if (error) {
-      toast(errorMessage(error))
+      toast.add({ title: errorMessage(error), type: 'error' })
       setBusy(false)
     }
   }
 
   return (
-    <Button variant="secondary" className="w-full" busy={busy} onClick={() => void signIn()}>
+    <BusyButton variant="outline" busy={busy} onClick={() => void signIn()}>
       {!busy && <GoogleLogo />}
       Continue with Google
-    </Button>
+    </BusyButton>
   )
 }

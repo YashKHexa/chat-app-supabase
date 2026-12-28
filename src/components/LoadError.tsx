@@ -1,12 +1,15 @@
-import { Button } from './Button'
+import { CloudOff } from 'lucide-react'
+import { EmptyState } from './EmptyState'
+import { Button } from './ui/button'
 
-export function LoadError({ children, onRetry }: { children: string; onRetry: () => void }) {
+export function LoadError({ title, onRetry }: { title: string; onRetry: () => void }) {
   return (
-    <div className="grid justify-items-center gap-3 p-6 text-center">
-      <p>{children}</p>
-      <Button variant="secondary" onClick={onRetry}>
-        Try again
-      </Button>
+    <div role="alert" className="flex">
+      <EmptyState icon={CloudOff} title={title} description="Check your connection and try again.">
+        <Button variant="outline" onClick={onRetry}>
+          Try again
+        </Button>
+      </EmptyState>
     </div>
   )
 }

@@ -1,8 +1,14 @@
+import { MessagesSquare } from 'lucide-react'
+import { EmptyState } from '@/components/EmptyState'
+
 export function NoChatOpen() {
   return (
-    <div className="grid h-full place-content-center justify-items-center gap-3 p-6 text-muted-foreground">
-      <img src="/favicon.svg" alt="" className="size-16 opacity-60 grayscale" />
-      <p>Pick a chat to start reading.</p>
+    <div className="flex h-full">
+      <EmptyState
+        icon={MessagesSquare}
+        title="No chat open"
+        description="Pick a chat from the list to read it here."
+      />
     </div>
   )
 }

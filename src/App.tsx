@@ -1,5 +1,6 @@
 import { createBrowserRouter, RouterProvider } from 'react-router'
-import { Toast } from './components/Toast'
+import { Toaster } from './components/ui/toast'
+import { TooltipProvider } from './components/ui/tooltip'
 import { AuthPage } from './features/auth/AuthPage'
 import { CallbackPage } from './features/auth/CallbackPage'
 import { OnboardingPage } from './features/auth/OnboardingPage'
@@ -37,9 +38,9 @@ const router = createBrowserRouter([
 
 export function App() {
   return (
-    <>
+    <TooltipProvider delay={400}>
       <RouterProvider router={router} />
-      <Toast />
-    </>
+      <Toaster />
+    </TooltipProvider>
   )
 }

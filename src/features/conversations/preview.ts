@@ -1,4 +1,4 @@
-import type { Conversation } from '../../lib/types'
+import type { Conversation } from '@/lib/types'
 
 /** The last message, as one line for the chat list. */
 export function preview(conversation: Conversation, myId: string) {

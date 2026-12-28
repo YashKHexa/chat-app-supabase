@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import { Button } from '../../components/Button'
-import { supabase } from '../../lib/supabase'
-import { disablePush } from '../push/push'
+import { BusyButton } from '@/components/BusyButton'
+import { disablePush } from '@/features/push/push'
+import { supabase } from '@/lib/supabase'
 
 export function SignOutButton() {
   const [busy, setBusy] = useState(false)
@@ -14,13 +14,8 @@ export function SignOutButton() {
   }
 
   return (
-    <Button
-      variant="danger"
-      className="justify-self-start"
-      busy={busy}
-      onClick={() => void signOut()}
-    >
+    <BusyButton variant="destructive" busy={busy} onClick={() => void signOut()}>
       Sign out
-    </Button>
+    </BusyButton>
   )
 }

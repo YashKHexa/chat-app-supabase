@@ -1,6 +1,6 @@
 import { Navigate, Outlet, useLocation } from 'react-router'
-import { Spinner } from '../../components/Spinner'
-import { useProfile } from '../profile/queries'
+import { PageLoading } from '@/components/PageLoading'
+import { useProfile } from '@/features/profile/queries'
 import { ProfileError } from './ProfileError'
 import { ProfileContext, useSession } from './session'
 
@@ -11,7 +11,7 @@ export function RequireProfile() {
   const { data: profile, isPending, refetch } = useProfile(session?.user.id)
 
   if (session === null) return <Navigate to="/login" replace state={{ from: pathname }} />
-  if (session === undefined || isPending) return <Spinner />
+  if (session === undefined || isPending) return <PageLoading />
   if (!profile) return <ProfileError onRetry={() => void refetch()} />
 
   const isNew = !profile.onboarded_at

@@ -1,40 +1,23 @@
-import { Avatar } from '../../components/Avatar'
-import { Dialog } from '../../components/Dialog'
-import type { Conversation } from '../../lib/types'
-import { GroupHeader } from './GroupHeader'
-import { GroupMembers } from './GroupMembers'
-import { LeaveGroup } from './LeaveGroup'
-import { MuteToggle } from './MuteToggle'
+import { Modal } from '@/components/Modal'
+import type { Conversation } from '@/lib/types'
+import { DirectDetails } from './DirectDetails'
+import { GroupDetails } from './GroupDetails'
 
 interface Props {
   conversation: Conversation
+  open: boolean
   onClose: () => void
 }
 
-export function ConversationDialog({ conversation, onClose }: Props) {
-  if (conversation.type === 'group') {
-    return (
-      <Dialog title="Group details" onClose={onClose}>
-        <div className="grid gap-6">
-          <GroupHeader conversation={conversation} />
-          <MuteToggle conversation={conversation} />
-          <GroupMembers conversation={conversation} />
-          <LeaveGroup conversation={conversation} />
-        </div>
-      </Dialog>
-    )
-  }
+export function ConversationDialog({ conversation, open, onClose }: Props) {
+  const group = conversation.type === 'group'
   return (
-    <Dialog title={conversation.title} onClose={onClose}>
-      <div className="grid gap-6">
-        <div className="flex items-center gap-4">
-          <Avatar name={conversation.title} path={conversation.avatar_path} size="lg" />
-          {conversation.other_username && (
-            <p className="text-muted-foreground">@{conversation.other_username}</p>
-          )}
-        </div>
-        <MuteToggle conversation={conversation} />
-      </div>
-    </Dialog>
+    <Modal title={group ? 'Group details' : 'Chat details'} open={open} onClose={onClose}>
+      {group ? (
+        <GroupDetails conversation={conversation} />
+      ) : (
+        <DirectDetails conversation={conversation} />
+      )}
+    </Modal>
   )
 }

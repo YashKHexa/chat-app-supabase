@@ -1,29 +1,43 @@
 import { Check } from 'lucide-react'
-import { Avatar } from '../../components/Avatar'
-import type { PersonSummary } from '../../lib/types'
+import {
+  Item,
+  ItemActions,
+  ItemContent,
+  ItemDescription,
+  ItemMedia,
+  ItemTitle,
+} from '@/components/ui/item'
+import { UserAvatar } from '@/components/UserAvatar'
+import type { PersonSummary } from '@/lib/types'
 
 interface Props {
   person: PersonSummary
-  selected: boolean
-  disabled: boolean
+  /** Left out when picking someone acts straight away. */
+  selected?: boolean
+  disabled?: boolean
   onClick: () => void
 }
 
 export function PersonButton({ person, selected, disabled, onClick }: Props) {
   return (
-    <button
-      type="button"
-      disabled={disabled}
-      onClick={onClick}
-      aria-pressed={selected}
-      className="flex w-full items-center gap-3 rounded-xl p-2 text-left hover:bg-muted disabled:opacity-50"
+    <Item
+      render={
+        <button type="button" disabled={disabled} aria-pressed={selected} onClick={onClick} />
+      }
+      className="text-left hover:bg-muted disabled:opacity-50"
     >
-      <Avatar name={person.display_name} path={person.avatar_path} />
-      <span className="min-w-0 flex-1">
-        <span className="block truncate font-medium">{person.display_name}</span>
-        <span className="block truncate text-sm text-muted-foreground">@{person.username}</span>
-      </span>
-      {selected && <Check className="size-5" aria-hidden />}
-    </button>
+      <ItemMedia>
+        <UserAvatar name={person.display_name} path={person.avatar_path} />
+      </ItemMedia>
+      <ItemContent className="min-w-0">
+        <ItemTitle>{person.display_name}</ItemTitle>
+        <ItemDescription className="line-clamp-1">@{person.username}</ItemDescription>
+      </ItemContent>
+      {selected && (
+        <ItemActions>
+          <Check className="size-5" aria-hidden />
+        </ItemActions>
+      )}
+    </Item>
   )
 }

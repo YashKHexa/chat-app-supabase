@@ -1,9 +1,9 @@
 import { useMemo, useState } from 'react'
-import type { Conversation } from '../../lib/types'
-import { useMe } from '../auth/session'
-import { useMembers } from '../conversations/queries'
-import { TypingStatus } from '../presence/TypingStatus'
-import { useTyping } from '../presence/useTyping'
+import { useMe } from '@/features/auth/session'
+import { useMembers } from '@/features/conversations/queries'
+import { TypingStatus } from '@/features/presence/TypingStatus'
+import { useTyping } from '@/features/presence/useTyping'
+import type { Conversation } from '@/lib/types'
 import { addFiles } from './attachments/files'
 import { Composer } from './Composer'
 import { MessageList } from './MessageList'
@@ -36,16 +36,18 @@ export function Thread({ conversation }: { conversation: Conversation }) {
       }}
     >
       <ThreadHeader conversation={conversation} memberCount={members?.length} />
-      <MessageList conversation={conversation} people={people} outgoingCount={outgoing.length}>
-        {outgoing.map((item) => (
-          <OutgoingItem
-            key={item.id}
-            item={item}
-            onRetry={() => retry(item)}
-            onDiscard={() => discard(item)}
-          />
-        ))}
-      </MessageList>
+      <div className="min-h-0 flex-1">
+        <MessageList conversation={conversation} people={people} outgoingCount={outgoing.length}>
+          {outgoing.map((item) => (
+            <OutgoingItem
+              key={item.id}
+              item={item}
+              onRetry={() => retry(item)}
+              onDiscard={() => discard(item)}
+            />
+          ))}
+        </MessageList>
+      </div>
       <TypingStatus names={typing.flatMap((id) => people.get(id)?.display_name ?? [])} />
       <Composer
         files={files}

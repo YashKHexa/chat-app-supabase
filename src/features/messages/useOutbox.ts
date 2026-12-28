@@ -1,9 +1,9 @@
 import { useQuery, useQueryClient, type QueryClient } from '@tanstack/react-query'
 import { useCallback } from 'react'
-import { errorMessage } from '../../lib/errors'
-import { supabase } from '../../lib/supabase'
-import type { Attachment, Message } from '../../lib/types'
-import { useMe } from '../auth/session'
+import { errorMessage } from '@/lib/errors'
+import { supabase } from '@/lib/supabase'
+import type { Attachment, Message } from '@/lib/types'
+import { useMe } from '@/features/auth/session'
 import { uploadFile } from './attachments/files'
 import { MESSAGE_COLUMNS, saveMessage } from './queries'
 

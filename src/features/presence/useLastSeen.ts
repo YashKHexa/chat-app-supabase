@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { supabase } from '../../lib/supabase'
+import { supabase } from '@/lib/supabase'
 
 /** Keeps the user's "last seen" time current while the app is on screen. */
 export function useLastSeen() {

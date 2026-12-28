@@ -1,11 +1,10 @@
-import { Field } from '../../components/Field'
+import { PasswordField } from '@/components/PasswordField'
 
 export function NewPasswordField({ label }: { label: string }) {
   return (
-    <Field
+    <PasswordField
       label={label}
       name="password"
-      type="password"
       autoComplete="new-password"
       required
       minLength={8}

@@ -1,6 +1,6 @@
 import type { Session } from '@supabase/supabase-js'
 import { createContext, useContext } from 'react'
-import type { Profile } from '../../lib/types'
+import type { Profile } from '@/lib/types'
 
 /** Undefined while loading, null when signed out. */
 export const SessionContext = createContext<Session | null | undefined>(undefined)

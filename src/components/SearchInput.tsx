@@ -1,4 +1,5 @@
 import { Search, X } from 'lucide-react'
+import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from './ui/input-group'
 
 interface Props {
   label: string
@@ -9,26 +10,27 @@ interface Props {
 
 export function SearchInput({ label, value, onChange, autoFocus }: Props) {
   return (
-    <div className="flex h-11 items-center gap-2 rounded-xl bg-muted pl-3 focus-within:outline-2 focus-within:outline-ring">
-      <Search className="size-4 text-muted-foreground" aria-hidden />
-      <input
+    <InputGroup>
+      <InputGroupAddon>
+        <Search />
+      </InputGroupAddon>
+      <InputGroupInput
         value={value}
         onChange={(event) => onChange(event.target.value)}
+        // Results appear while typing, so Enter must not submit a form around this.
+        onKeyDown={(event) => event.key === 'Enter' && event.preventDefault()}
         placeholder={label}
         aria-label={label}
         autoFocus={autoFocus}
-        className="min-w-0 flex-1 bg-transparent outline-none placeholder:text-muted-foreground"
+        autoComplete="off"
       />
       {value && (
-        <button
-          type="button"
-          aria-label="Clear search"
-          onClick={() => onChange('')}
-          className="grid size-11 place-items-center text-muted-foreground"
-        >
-          <X className="size-4" />
-        </button>
+        <InputGroupAddon align="inline-end">
+          <InputGroupButton size="icon-sm" aria-label="Clear search" onClick={() => onChange('')}>
+            <X />
+          </InputGroupButton>
+        </InputGroupAddon>
       )}
-    </div>
+    </InputGroup>
   )
 }

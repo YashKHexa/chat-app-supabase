@@ -1,4 +1,4 @@
-import type { Attachment } from '../../../lib/types'
+import type { Attachment } from '@/lib/types'
 import { FileAttachment } from './FileAttachment'
 import { ImageAttachment } from './ImageAttachment'
 import { MediaAttachment } from './MediaAttachment'

@@ -1,33 +1,66 @@
-import type { Conversation, Member, MemberRole } from '../../lib/types'
+import { Ellipsis, Shield, ShieldOff, UserMinus } from 'lucide-react'
+import { useState } from 'react'
+import { ConfirmDialog } from '@/components/ConfirmDialog'
+import { IconButton } from '@/components/IconButton'
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu'
+import type { Conversation, Member } from '@/lib/types'
 import { useRemoveMember, useSetRole } from './actions'
 
 /** What the current user may do with another member. The database enforces the same rules. */
 export function MemberMenu({ member, conversation }: { member: Member; conversation: Conversation }) {
   const remove = useRemoveMember(conversation.id)
   const setRole = useSetRole(conversation.id)
+  const [removing, setRemoving] = useState(false)
   const { user_id: userId, role, profile } = member
   const iAmOwner = conversation.my_role === 'owner'
   const iAmAdmin = conversation.my_role === 'admin'
 
   if (!iAmOwner && !(iAmAdmin && role === 'member')) return null
   return (
-    <select
-      aria-label={`Manage ${profile.display_name}`}
-      className="h-9 rounded-lg border bg-card px-2 text-sm"
-      value=""
-      disabled={remove.isPending || setRole.isPending}
-      onChange={({ target }) =>
-        target.value === 'remove'
-          ? remove.mutate(userId)
-          : setRole.mutate({ userId, role: target.value as MemberRole })
-      }
-    >
-      <option value="" disabled>
-        Manage
-      </option>
-      {iAmOwner && role === 'member' && <option value="admin">Make admin</option>}
-      {iAmOwner && role === 'admin' && <option value="member">Remove as admin</option>}
-      <option value="remove">Remove from group</option>
-    </select>
+    <>
+      <DropdownMenu>
+        <DropdownMenuTrigger
+          disabled={setRole.isPending}
+          render={<IconButton label={`Manage ${profile.display_name}`} size="icon-sm" />}
+        >
+          <Ellipsis />
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end" className="w-auto">
+          <DropdownMenuGroup>
+            {iAmOwner && role === 'member' && (
+              <DropdownMenuItem onClick={() => setRole.mutate({ userId, role: 'admin' })}>
+                <Shield />
+                Make admin
+              </DropdownMenuItem>
+            )}
+            {iAmOwner && role === 'admin' && (
+              <DropdownMenuItem onClick={() => setRole.mutate({ userId, role: 'member' })}>
+                <ShieldOff />
+                Remove as admin
+              </DropdownMenuItem>
+            )}
+            <DropdownMenuItem variant="destructive" onClick={() => setRemoving(true)}>
+              <UserMinus />
+              Remove from group
+            </DropdownMenuItem>
+          </DropdownMenuGroup>
+        </DropdownMenuContent>
+      </DropdownMenu>
+      <ConfirmDialog
+        title={`Remove ${profile.display_name}?`}
+        description="They will lose access to this group and its messages."
+        action="Remove"
+        open={removing}
+        busy={remove.isPending}
+        onConfirm={() => remove.mutate(userId, { onSettled: () => setRemoving(false) })}
+        onClose={() => setRemoving(false)}
+      />
+    </>
   )
 }

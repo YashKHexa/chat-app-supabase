@@ -20,7 +20,9 @@ test('a removed member stops receiving messages', async ({ browser }) => {
   )
 
   await alice.page.getByRole('button', { name: 'Chat details' }).click()
-  await alice.page.getByLabel('Manage Carol').selectOption('remove')
+  await alice.page.getByRole('button', { name: 'Manage Carol' }).click()
+  await alice.page.getByRole('menuitem', { name: 'Remove from group' }).click()
+  await alice.page.getByRole('button', { name: 'Remove', exact: true }).click()
   await expect(alice.page.getByRole('heading', { name: 'Members (2)' })).toBeVisible()
   await alice.page.getByRole('button', { name: 'Close' }).click()
 

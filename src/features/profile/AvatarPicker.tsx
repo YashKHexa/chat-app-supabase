@@ -1,7 +1,7 @@
 import { useRef, useState, type ChangeEvent } from 'react'
-import { Avatar } from '../../components/Avatar'
-import { Button } from '../../components/Button'
-import { toast } from '../../lib/toast'
+import { BusyButton } from '@/components/BusyButton'
+import { toast } from '@/components/ui/toast'
+import { UserAvatar } from '@/components/UserAvatar'
 import { replaceAvatar } from './avatar'
 
 interface Props {
@@ -24,17 +24,17 @@ export function AvatarPicker({ name, path, folder, onSave }: Props) {
       await replaceAvatar(folder, file, path, onSave)
     } catch (error) {
       console.error(error)
-      toast('That picture could not be saved. Try a JPG or PNG.')
+      toast.add({ title: 'That picture could not be saved. Try a JPG or PNG.', type: 'error' })
     }
     setBusy(false)
   }
 
   return (
     <div className="flex items-center gap-4">
-      <Avatar name={name} path={path} size="lg" />
-      <Button variant="secondary" busy={busy} onClick={() => input.current?.click()}>
+      <UserAvatar name={name} path={path} size="lg" />
+      <BusyButton variant="outline" busy={busy} onClick={() => input.current?.click()}>
         {path ? 'Change picture' : 'Add a picture'}
-      </Button>
+      </BusyButton>
       <input
         ref={input}
         type="file"

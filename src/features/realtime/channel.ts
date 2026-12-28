@@ -1,5 +1,5 @@
 import type { RealtimeChannel, RealtimeChannelOptions } from '@supabase/supabase-js'
-import { supabase } from '../../lib/supabase'
+import { supabase } from '@/lib/supabase'
 
 /** Channels that are still being closed, by topic. */
 const closing = new Map<string, Promise<unknown>>()

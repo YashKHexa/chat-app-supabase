@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import type { Conversation } from '../../lib/types'
+import type { Conversation } from '@/lib/types'
 
 /** Shows the number of unread chats in the browser tab. */
 export function useUnreadTitle(conversations: Conversation[] = []) {

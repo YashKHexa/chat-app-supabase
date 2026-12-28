@@ -1,9 +1,11 @@
 import { useRef, useState, type FormEvent } from 'react'
-import { Button } from '../../components/Button'
-import { ErrorText } from '../../components/ErrorText'
-import { Field } from '../../components/Field'
-import { errorMessage } from '../../lib/errors'
-import { supabase } from '../../lib/supabase'
+import { BusyButton } from '@/components/BusyButton'
+import { ErrorAlert } from '@/components/ErrorAlert'
+import { PasswordField } from '@/components/PasswordField'
+import { TextField } from '@/components/TextField'
+import { FieldGroup } from '@/components/ui/field'
+import { errorMessage } from '@/lib/errors'
+import { supabase } from '@/lib/supabase'
 import { Captcha, type CaptchaHandle } from './Captcha'
 import { NewPasswordField } from './NewPasswordField'
 import { captchaEnabled } from './turnstile'
@@ -36,25 +38,28 @@ export function EmailForm({ signup }: { signup: boolean }) {
   }
 
   return (
-    <form onSubmit={(event) => void submit(event)} className="grid gap-4">
-      {signup && <Field label="Your name" name="name" autoComplete="name" required maxLength={60} />}
-      <Field label="Email" name="email" type="email" autoComplete="email" required />
-      {signup ? (
-        <NewPasswordField label="Password" />
-      ) : (
-        <Field
-          label="Password"
-          name="password"
-          type="password"
-          autoComplete="current-password"
-          required
-        />
-      )}
-      <Captcha ref={captcha} onToken={setCaptchaToken} />
-      <ErrorText>{error}</ErrorText>
-      <Button type="submit" busy={busy} disabled={captchaEnabled && !captchaToken}>
-        {signup ? 'Create account' : 'Sign in'}
-      </Button>
+    <form onSubmit={(event) => void submit(event)}>
+      <FieldGroup>
+        {signup && (
+          <TextField label="Your name" name="name" autoComplete="name" required maxLength={60} />
+        )}
+        <TextField label="Email" name="email" type="email" autoComplete="email" required />
+        {signup ? (
+          <NewPasswordField label="Password" />
+        ) : (
+          <PasswordField
+            label="Password"
+            name="password"
+            autoComplete="current-password"
+            required
+          />
+        )}
+        <Captcha ref={captcha} onToken={setCaptchaToken} />
+        <ErrorAlert>{error}</ErrorAlert>
+        <BusyButton type="submit" busy={busy} disabled={captchaEnabled && !captchaToken}>
+          {signup ? 'Create account' : 'Sign in'}
+        </BusyButton>
+      </FieldGroup>
     </form>
   )
 }

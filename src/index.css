@@ -5,10 +5,10 @@
 /* Dark mode follows the device. */
 @custom-variant dark (@media (prefers-color-scheme: dark));
 
-/* shadcn's token names with Konvo's colours, plus two of our own: own and online. */
+/* shadcn's token names with Konvo's colours, plus one of our own: online. */
 :root {
   color-scheme: light dark;
-  --radius: 0.5rem;
+  --radius: 0.75rem;
   --background: #f4f5f7;
   --foreground: #17191e;
   --card: #ffffff;
@@ -27,7 +27,6 @@
   --border: #dde0e5;
   --input: #dde0e5;
   --ring: #b87400;
-  --own: #fde7bd;
   --online: #1e8e5a;
 }
 
@@ -49,7 +48,6 @@
     --border: #2d323a;
     --input: #2d323a;
     --ring: #f6a821;
-    --own: #4b3811;
     --online: #43c384;
   }
 }
@@ -73,14 +71,13 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-own: var(--own);
   --color-online: var(--online);
   --font-heading: var(--font-sans);
-  --radius-sm: calc(var(--radius) * 0.5);
-  --radius-md: calc(var(--radius) * 0.75);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.5);
-  --radius-2xl: calc(var(--radius) * 2);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
 }
 
 @layer base {
@@ -91,6 +88,10 @@
   body,
   #root {
     height: 100%;
+  }
+  html {
+    caret-color: var(--ring);
+    scrollbar-color: var(--border) transparent;
   }
   body {
     @apply bg-background text-foreground antialiased;
@@ -104,8 +105,8 @@
     outline: 2px solid var(--ring);
     outline-offset: 2px;
   }
-  dialog::backdrop {
-    background: rgb(0 0 0 / 0.5);
+  ::selection {
+    background: color-mix(in oklab, var(--primary) 35%, transparent);
   }
 }
 

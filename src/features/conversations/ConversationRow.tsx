@@ -1,45 +1,50 @@
+import { cn } from 'cn'
 import { BellOff } from 'lucide-react'
 import { NavLink } from 'react-router'
-import { Avatar } from '../../components/Avatar'
-import { formatListDate } from '../../lib/format'
-import type { Conversation } from '../../lib/types'
-import { useMe } from '../auth/session'
-import { useOnlineUsers } from '../presence/online'
+import { Item, ItemContent, ItemDescription, ItemMedia, ItemTitle } from '@/components/ui/item'
+import { UserAvatar } from '@/components/UserAvatar'
+import { useMe } from '@/features/auth/session'
+import { useOnlineUsers } from '@/features/presence/online'
+import { formatListDate } from '@/lib/format'
+import type { Conversation } from '@/lib/types'
 import { preview } from './preview'
 import { UnreadBadge } from './UnreadBadge'
 
 export function ConversationRow({ conversation }: { conversation: Conversation }) {
   const me = useMe()
   const online = useOnlineUsers()
-  const { title, unread_count: unread, other_user_id: other } = conversation
+  const { title, muted, unread_count: unread, other_user_id: other } = conversation
 
   return (
-    <NavLink
-      to={`/c/${conversation.id}`}
-      className="flex items-center gap-3 rounded-xl p-2.5 hover:bg-muted aria-[current=page]:bg-muted"
+    <Item
+      render={<NavLink to={`/c/${conversation.id}`} />}
+      className="aria-[current=page]:bg-primary/15"
     >
-      <Avatar
-        name={title}
-        path={conversation.avatar_path}
-        online={!!other && online.has(other)}
-      />
-      <span className="min-w-0 flex-1">
-        <span className="flex items-baseline gap-2">
-          <span className={`flex-1 truncate ${unread ? 'font-semibold' : 'font-medium'}`}>
-            {title}
-          </span>
-          <time dateTime={conversation.last_message_at} className="shrink-0 text-xs text-muted-foreground">
+      <ItemMedia>
+        <UserAvatar
+          name={title}
+          path={conversation.avatar_path}
+          online={!!other && online.has(other)}
+        />
+      </ItemMedia>
+      <ItemContent className="min-w-0">
+        <ItemTitle className="w-full">
+          <span className={cn('flex-1 truncate', unread && 'font-semibold')}>{title}</span>
+          <time
+            dateTime={conversation.last_message_at}
+            className="text-xs font-normal text-muted-foreground tabular-nums"
+          >
             {formatListDate(conversation.last_message_at)}
           </time>
-        </span>
-        <span className="flex items-center gap-2 text-sm">
-          <span className={`flex-1 truncate ${unread ? '' : 'text-muted-foreground'}`}>
+        </ItemTitle>
+        <div className="flex items-center gap-2">
+          <ItemDescription className={cn('line-clamp-1 flex-1', unread && 'text-foreground')}>
             {preview(conversation, me.id)}
-          </span>
-          {conversation.muted && <BellOff className="size-4 text-muted-foreground" aria-label="Muted" />}
-          <UnreadBadge count={unread} muted={conversation.muted} />
-        </span>
-      </span>
-    </NavLink>
+          </ItemDescription>
+          {muted && <BellOff className="size-4 text-muted-foreground" aria-label="Muted" />}
+          <UnreadBadge count={unread} muted={muted} />
+        </div>
+      </ItemContent>
+    </Item>
   )
 }

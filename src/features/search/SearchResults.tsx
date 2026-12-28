@@ -1,8 +1,10 @@
 import { useQuery } from '@tanstack/react-query'
-import { LoadError } from '../../components/LoadError'
-import { Spinner } from '../../components/Spinner'
-import { supabase } from '../../lib/supabase'
-import type { Conversation } from '../../lib/types'
+import { SearchX } from 'lucide-react'
+import { EmptyState } from '@/components/EmptyState'
+import { LoadError } from '@/components/LoadError'
+import { RowSkeletons } from '@/components/RowSkeletons'
+import { supabase } from '@/lib/supabase'
+import type { Conversation } from '@/lib/types'
 import { SearchResult } from './SearchResult'
 
 interface Props {
@@ -21,12 +23,19 @@ export function SearchResults({ query, conversations, onOpen }: Props) {
     },
   })
 
-  if (isPending) return <Spinner label="Searching" />
-  if (isError) return <LoadError onRetry={() => void refetch()}>Search failed.</LoadError>
-  if (!data.length) return <p className="p-4 text-muted-foreground">No messages match “{query}”.</p>
-
+  if (isPending) return <RowSkeletons label="Searching" avatars={false} />
+  if (isError) return <LoadError title="Search failed" onRetry={() => void refetch()} />
+  if (!data.length) {
+    return (
+      <EmptyState
+        icon={SearchX}
+        title="No matches"
+        description={`No messages contain “${query}”. Try fewer or shorter words.`}
+      />
+    )
+  }
   return (
-    <ul aria-label="Search results" className="px-2">
+    <ul aria-label="Search results" className="flex flex-col gap-0.5">
       {data.map((result) => (
         <li key={result.id}>
           <SearchResult
