@@ -71,6 +71,7 @@ UI UX Pro Max needs Python 3. The rules for using them are in `CLAUDE.md`.
 4. In the Supabase dashboard:
    - **Auth > Email:** confirm email off, minimum password length 8.
    - **Auth > URL Configuration:** set the site URL and allow `<site>/auth/callback`.
+   - **Auth > Sessions:** access token expiry time 900 seconds.
    - **Auth > Google:** add the client ID and secret.
    - **Realtime > Settings:** turn off public access.
 5. Build with `npm run build` and publish `dist/` to a static host that sends unknown paths to `index.html`.
