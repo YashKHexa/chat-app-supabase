@@ -1,0 +1,45 @@
+import { useQueryClient } from '@tanstack/react-query'
+import { useEffect } from 'react'
+import { matchPath, useNavigate } from 'react-router'
+import { toast } from '../../lib/toast'
+import { joinChannel } from './channel'
+
+/** Keeps the chat list up to date and reacts to being removed from a group. */
+export function useUserChannel(userId: string) {
+  const queryClient = useQueryClient()
+  const navigate = useNavigate()
+
+  useEffect(() => {
+    // Several events often arrive together, so refresh the list once for all of them.
+    let timer: ReturnType<typeof setTimeout> | undefined
+    const refreshList = () => {
+      clearTimeout(timer)
+      timer = setTimeout(
+        () => void queryClient.invalidateQueries({ queryKey: ['conversations'] }),
+        150,
+      )
+    }
+
+    const leave = joinChannel(`user:${userId}`, {
+      setup: (channel) =>
+        channel
+          .on('broadcast', { event: 'conversation_changed' }, refreshList)
+          .on('broadcast', { event: 'conversation_removed' }, ({ payload }) => {
+            const id: string = payload.conversation_id
+            const open = matchPath('/c/:id', window.location.pathname)?.params.id
+            if (open === id) {
+              void navigate('/', { replace: true })
+              toast('You are no longer in that group.')
+            }
+            queryClient.removeQueries({ queryKey: ['messages', id] })
+            queryClient.removeQueries({ queryKey: ['members', id] })
+            refreshList()
+          }),
+      onJoined: refreshList,
+    })
+    return () => {
+      clearTimeout(timer)
+      leave()
+    }
+  }, [userId, queryClient, navigate])
+}
