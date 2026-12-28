@@ -1,4 +1,5 @@
 import { useEffect, useImperativeHandle, useRef, type Ref } from 'react'
+import { isDark } from '@/features/theme/theme'
 import { loadTurnstile, siteKey, type Turnstile } from './turnstile'
 
 export interface CaptchaHandle {
@@ -30,6 +31,7 @@ export function Captcha({ ref, onToken }: Props) {
         if (unmounted || !container.current) return
         const id = api.render(container.current, {
           sitekey: siteKey,
+          theme: isDark() ? 'dark' : 'light',
           callback: onToken,
           'expired-callback': () => onToken(undefined),
           'error-callback': () => onToken(undefined),

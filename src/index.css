@@ -2,12 +2,12 @@
 @import 'tw-animate-css';
 @import 'shadcn/tailwind.css';
 
-/* Dark mode follows the device. */
-@custom-variant dark (@media (prefers-color-scheme: dark));
+/* src/features/theme puts the dark class on the page. */
+@custom-variant dark (&:is(.dark *));
 
 /* shadcn's token names with Konvo's colours, plus one of our own: online. */
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   --radius: 0.75rem;
   --background: #f4f5f7;
   --foreground: #17191e;
@@ -30,26 +30,25 @@
   --online: #1e8e5a;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #101216;
-    --foreground: #eceef2;
-    --card: #181b20;
-    --card-foreground: #eceef2;
-    --popover: #181b20;
-    --popover-foreground: #eceef2;
-    --secondary: #23272e;
-    --secondary-foreground: #eceef2;
-    --muted: #23272e;
-    --muted-foreground: #9ba2af;
-    --accent: #23272e;
-    --accent-foreground: #eceef2;
-    --destructive: #ff8f80;
-    --border: #2d323a;
-    --input: #2d323a;
-    --ring: #f6a821;
-    --online: #43c384;
-  }
+.dark {
+  color-scheme: dark;
+  --background: #101216;
+  --foreground: #eceef2;
+  --card: #181b20;
+  --card-foreground: #eceef2;
+  --popover: #181b20;
+  --popover-foreground: #eceef2;
+  --secondary: #23272e;
+  --secondary-foreground: #eceef2;
+  --muted: #23272e;
+  --muted-foreground: #9ba2af;
+  --accent: #23272e;
+  --accent-foreground: #eceef2;
+  --destructive: #ff8f80;
+  --border: #2d323a;
+  --input: #2d323a;
+  --ring: #f6a821;
+  --online: #43c384;
 }
 
 @theme inline {
