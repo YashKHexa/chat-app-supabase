@@ -1,56 +1,99 @@
 @import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
 
-/* Colours are CSS variables so light and dark share one set of utility classes. */
-@theme inline {
-  --color-bg: var(--bg);
-  --color-surface: var(--surface);
-  --color-sunken: var(--sunken);
-  --color-line: var(--line);
-  --color-ink: var(--ink);
-  --color-muted: var(--muted);
-  --color-accent: #f6a821;
-  --color-accent-hover: #ffb93d;
-  --color-on-accent: #17191e;
-  --color-own: var(--own);
-  --color-danger: var(--danger);
-  --color-online: var(--online);
-}
+/* Dark mode follows the device. */
+@custom-variant dark (@media (prefers-color-scheme: dark));
 
+/* shadcn's token names with Konvo's colours, plus two of our own: own and online. */
 :root {
   color-scheme: light dark;
-  --bg: #f4f5f7;
-  --surface: #ffffff;
-  --sunken: #eceef1;
-  --line: #dde0e5;
-  --ink: #17191e;
-  --muted: #5b6270;
+  --radius: 0.5rem;
+  --background: #f4f5f7;
+  --foreground: #17191e;
+  --card: #ffffff;
+  --card-foreground: #17191e;
+  --popover: #ffffff;
+  --popover-foreground: #17191e;
+  --primary: #f6a821;
+  --primary-foreground: #17191e;
+  --secondary: #eceef1;
+  --secondary-foreground: #17191e;
+  --muted: #eceef1;
+  --muted-foreground: #5b6270;
+  --accent: #eceef1;
+  --accent-foreground: #17191e;
+  --destructive: #b42318;
+  --border: #dde0e5;
+  --input: #dde0e5;
+  --ring: #b87400;
   --own: #fde7bd;
-  --danger: #b42318;
   --online: #1e8e5a;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #101216;
-    --surface: #181b20;
-    --sunken: #23272e;
-    --line: #2d323a;
-    --ink: #eceef2;
-    --muted: #9ba2af;
+    --background: #101216;
+    --foreground: #eceef2;
+    --card: #181b20;
+    --card-foreground: #eceef2;
+    --popover: #181b20;
+    --popover-foreground: #eceef2;
+    --secondary: #23272e;
+    --secondary-foreground: #eceef2;
+    --muted: #23272e;
+    --muted-foreground: #9ba2af;
+    --accent: #23272e;
+    --accent-foreground: #eceef2;
+    --destructive: #ff8f80;
+    --border: #2d323a;
+    --input: #2d323a;
+    --ring: #f6a821;
     --own: #4b3811;
-    --danger: #ff8f80;
     --online: #43c384;
   }
 }
 
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-own: var(--own);
+  --color-online: var(--online);
+  --font-heading: var(--font-sans);
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.5);
+  --radius-2xl: calc(var(--radius) * 2);
+}
+
 @layer base {
+  * {
+    @apply border-border;
+  }
   html,
   body,
   #root {
     height: 100%;
   }
   body {
-    @apply bg-bg text-ink antialiased;
+    @apply bg-background text-foreground antialiased;
     overscroll-behavior: none;
   }
   button:not(:disabled),
@@ -58,7 +101,7 @@
     cursor: pointer;
   }
   :focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--ring);
     outline-offset: 2px;
   }
   dialog::backdrop {

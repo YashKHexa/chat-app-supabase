@@ -19,14 +19,14 @@ export function NewChatDialog({ onClose }: { onClose: () => void }) {
 
   return (
     <Dialog title="New chat" onClose={onClose}>
-      <div className="mb-4 grid grid-cols-2 gap-1 rounded-xl bg-sunken p-1">
+      <div className="mb-4 grid grid-cols-2 gap-1 rounded-xl bg-muted p-1">
         {(['direct', 'group'] as const).map((value) => (
           <button
             key={value}
             type="button"
             aria-pressed={tab === value}
             onClick={() => setTab(value)}
-            className="h-10 rounded-lg font-medium text-muted aria-pressed:bg-surface aria-pressed:text-ink aria-pressed:shadow-sm"
+            className="h-10 rounded-lg font-medium text-muted-foreground aria-pressed:bg-card aria-pressed:text-foreground aria-pressed:shadow-sm"
           >
             {tabs[value]}
           </button>

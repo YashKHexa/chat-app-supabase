@@ -14,10 +14,10 @@ export function SelectedFiles({ files, onRemove }: Props) {
       {files.map((file, i) => (
         <li
           key={i}
-          className="flex max-w-full items-center gap-2 rounded-xl bg-sunken pl-3 text-sm"
+          className="flex max-w-full items-center gap-2 rounded-xl bg-muted pl-3 text-sm"
         >
           <span className="truncate">{file.name}</span>
-          <span className="shrink-0 text-muted">{formatSize(file.size)}</span>
+          <span className="shrink-0 text-muted-foreground">{formatSize(file.size)}</span>
           <IconButton label={`Remove ${file.name}`} small onClick={() => onRemove(file)}>
             <X className="size-4" />
           </IconButton>

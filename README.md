@@ -51,6 +51,18 @@ npx supabase db reset
 npx supabase gen types --lang typescript --local > src/lib/database.types.ts
 ```
 
+## AI design skills
+
+The skills are not in Git. To install them:
+
+```sh
+npx skills install
+npx ui-ux-pro-max-cli@latest init --ai claude
+npx impeccable install --providers=claude
+```
+
+UI UX Pro Max needs Python 3. The rules for using them are in `CLAUDE.md`.
+
 ## Deploy
 
 1. Connect the project: `npx supabase login`, then `npx supabase link --project-ref <ref>`.

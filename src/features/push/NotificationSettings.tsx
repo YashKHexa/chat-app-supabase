@@ -24,7 +24,7 @@ export function NotificationSettings() {
   if (!state) return null
   return (
     <>
-      <p className="text-muted">{explanations[state]}</p>
+      <p className="text-muted-foreground">{explanations[state]}</p>
       {(state === 'on' || state === 'off') && (
         <Button
           variant="secondary"

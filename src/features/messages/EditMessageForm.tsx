@@ -28,7 +28,7 @@ export function EditMessageForm({ message, onDone }: { message: Message; onDone:
             save()
           }
         }}
-        className="field-sizing-content max-h-60 w-80 max-w-full resize-none rounded-2xl border border-line bg-surface px-3.5 py-2"
+        className="field-sizing-content max-h-60 w-80 max-w-full resize-none rounded-2xl border bg-card px-3.5 py-2"
       />
       <span className="flex justify-end gap-4 px-1 text-sm font-medium">
         <button type="button" onClick={onDone}>

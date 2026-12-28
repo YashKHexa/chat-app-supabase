@@ -39,7 +39,7 @@ export function MessageItem({ message, sender, mine, showSender, first, showTime
       <div
         className={`flex max-w-[min(85%,36rem)] min-w-0 flex-col gap-1 ${mine ? 'items-end' : 'items-start'}`}
       >
-        <span className={withSender && first ? 'px-1 text-sm font-medium text-muted' : 'sr-only'}>
+        <span className={withSender && first ? 'px-1 text-sm font-medium text-muted-foreground' : 'sr-only'}>
           {mine ? 'You' : name}
         </span>
         {message.attachments.map((attachment) => (
@@ -51,7 +51,7 @@ export function MessageItem({ message, sender, mine, showSender, first, showTime
           <MessageBubble message={message} mine={mine} />
         )}
         {(showTime || edited) && (
-          <span className="px-1 text-xs text-muted">
+          <span className="px-1 text-xs text-muted-foreground">
             <time dateTime={message.created_at}>{formatTime(message.created_at)}</time>
             {edited && ' · Edited'}
           </span>

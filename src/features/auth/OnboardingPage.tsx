@@ -27,7 +27,7 @@ export function OnboardingPage() {
       <form onSubmit={submit} className="grid w-full max-w-sm gap-5">
         <div>
           <h1 className="text-xl font-semibold">Set up your profile</h1>
-          <p className="mt-1 text-muted">This is what people see when you message them.</p>
+          <p className="mt-1 text-muted-foreground">This is what people see when you message them.</p>
         </div>
         <AvatarPicker
           name={name || '?'}

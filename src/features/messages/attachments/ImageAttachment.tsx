@@ -20,7 +20,7 @@ export function ImageAttachment({ attachment }: { attachment: Attachment }) {
       target="_blank"
       rel="noreferrer"
       style={size}
-      className="block max-w-full overflow-hidden rounded-xl bg-sunken"
+      className="block max-w-full overflow-hidden rounded-xl bg-muted"
     >
       {url && (
         <img src={url} alt={attachment.name} loading="lazy" className="size-full object-cover" />

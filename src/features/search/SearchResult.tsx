@@ -18,9 +18,9 @@ export function SearchResult({ result, chat, onOpen }: Props) {
     <Link
       to={`/c/${result.conversation_id}?m=${result.id}`}
       onClick={onOpen}
-      className="block rounded-xl p-3 hover:bg-sunken"
+      className="block rounded-xl p-3 hover:bg-muted"
     >
-      <span className="flex justify-between gap-2 text-sm text-muted">
+      <span className="flex justify-between gap-2 text-sm text-muted-foreground">
         <span className="truncate">
           {sender}
           {chat?.type === 'group' && ` in ${chat.title}`}

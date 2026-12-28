@@ -27,14 +27,14 @@ export function ThreadHeader({ conversation, memberCount }: Props) {
   else if (lastSeen) status = formatLastSeen(lastSeen)
 
   return (
-    <header className="flex items-center gap-3 border-b border-line bg-surface p-2 md:pl-4">
+    <header className="flex items-center gap-3 border-b bg-card p-2 md:pl-4">
       <IconButton label="Back to chats" className="md:hidden" onClick={() => void navigate('/')}>
         <ArrowLeft className="size-5" />
       </IconButton>
       <Avatar name={title} path={conversation.avatar_path} online={isOnline} />
       <div className="min-w-0 flex-1">
         <h2 className="truncate font-semibold">{title}</h2>
-        <p className="truncate text-sm text-muted">{status}</p>
+        <p className="truncate text-sm text-muted-foreground">{status}</p>
       </div>
       <IconButton label="Chat details" onClick={() => setShowDetails(true)}>
         <Info className="size-5" />

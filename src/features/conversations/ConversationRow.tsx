@@ -16,7 +16,7 @@ export function ConversationRow({ conversation }: { conversation: Conversation }
   return (
     <NavLink
       to={`/c/${conversation.id}`}
-      className="flex items-center gap-3 rounded-xl p-2.5 hover:bg-sunken aria-[current=page]:bg-sunken"
+      className="flex items-center gap-3 rounded-xl p-2.5 hover:bg-muted aria-[current=page]:bg-muted"
     >
       <Avatar
         name={title}
@@ -28,15 +28,15 @@ export function ConversationRow({ conversation }: { conversation: Conversation }
           <span className={`flex-1 truncate ${unread ? 'font-semibold' : 'font-medium'}`}>
             {title}
           </span>
-          <time dateTime={conversation.last_message_at} className="shrink-0 text-xs text-muted">
+          <time dateTime={conversation.last_message_at} className="shrink-0 text-xs text-muted-foreground">
             {formatListDate(conversation.last_message_at)}
           </time>
         </span>
         <span className="flex items-center gap-2 text-sm">
-          <span className={`flex-1 truncate ${unread ? '' : 'text-muted'}`}>
+          <span className={`flex-1 truncate ${unread ? '' : 'text-muted-foreground'}`}>
             {preview(conversation, me.id)}
           </span>
-          {conversation.muted && <BellOff className="size-4 text-muted" aria-label="Muted" />}
+          {conversation.muted && <BellOff className="size-4 text-muted-foreground" aria-label="Muted" />}
           <UnreadBadge count={unread} muted={conversation.muted} />
         </span>
       </span>

@@ -6,7 +6,7 @@ export function MessageBubble({ message, mine }: { message: Message; mine: boole
   if (!deleted && !message.body) return null
   return (
     <div
-      className={`max-w-full rounded-2xl px-3.5 py-2 ${mine ? 'bg-own' : 'bg-surface'} ${deleted ? 'text-muted italic' : ''}`}
+      className={`max-w-full rounded-2xl px-3.5 py-2 ${mine ? 'bg-own' : 'bg-card'} ${deleted ? 'text-muted-foreground italic' : ''}`}
     >
       <MessageText>{deleted ? 'Message deleted' : message.body}</MessageText>
     </div>

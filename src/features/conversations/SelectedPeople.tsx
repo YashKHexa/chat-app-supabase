@@ -16,7 +16,7 @@ export function SelectedPeople({ people, onRemove }: Props) {
             type="button"
             onClick={() => onRemove(person)}
             aria-label={`Remove ${person.display_name}`}
-            className="flex h-9 items-center gap-1.5 rounded-full bg-sunken pr-2 pl-3 text-sm"
+            className="flex h-9 items-center gap-1.5 rounded-full bg-muted pr-2 pl-3 text-sm"
           >
             {person.display_name}
             <X className="size-4" aria-hidden />

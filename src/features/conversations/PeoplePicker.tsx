@@ -30,7 +30,7 @@ export function PeoplePicker({ onPick, selected = [], exclude = [], disabled = f
     <div className="grid gap-2">
       <SearchInput label="Name or username" value={text} onChange={setText} autoFocus />
       <div className="min-h-48" aria-live="polite">
-        {message && <p className="p-3 text-sm text-muted">{message}</p>}
+        {message && <p className="p-3 text-sm text-muted-foreground">{message}</p>}
         {!message && !people.length && <Spinner label="Searching" />}
         {!message && (
           <ul>

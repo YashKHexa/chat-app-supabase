@@ -24,18 +24,18 @@ export function Avatar({ name, path, size = 'md', online = false }: Props) {
         <img
           src={avatarUrl(path)}
           alt=""
-          className="size-full rounded-full bg-sunken object-cover"
+          className="size-full rounded-full bg-muted object-cover"
         />
       ) : (
         <span
           aria-hidden
-          className="grid size-full place-items-center rounded-full bg-line font-semibold text-muted"
+          className="grid size-full place-items-center rounded-full bg-border font-semibold text-muted-foreground"
         >
           {initials(name)}
         </span>
       )}
       {online && (
-        <span className="absolute right-0 bottom-0 size-3 rounded-full border-2 border-surface bg-online">
+        <span className="absolute right-0 bottom-0 size-3 rounded-full border-2 border-card bg-online">
           <span className="sr-only">Online</span>
         </span>
       )}

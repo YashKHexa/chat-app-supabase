@@ -11,7 +11,7 @@ export function ConversationList({ conversations, onStart }: Props) {
   if (!conversations.length) {
     return (
       <div className="grid justify-items-start gap-3 p-4">
-        <p className="text-muted">No chats yet. Find someone by name or username.</p>
+        <p className="text-muted-foreground">No chats yet. Find someone by name or username.</p>
         <Button onClick={onStart}>Start a chat</Button>
       </div>
     )

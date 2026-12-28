@@ -8,16 +8,16 @@ export function FileAttachment({ attachment }: { attachment: Attachment }) {
   return (
     <a
       href={url}
-      className="flex max-w-full items-center gap-3 rounded-xl border border-line bg-surface p-3"
+      className="flex max-w-full items-center gap-3 rounded-xl border bg-card p-3"
     >
-      <FileText className="size-6 shrink-0 text-muted" aria-hidden />
+      <FileText className="size-6 shrink-0 text-muted-foreground" aria-hidden />
       <span className="min-w-0 flex-1">
         <span className="block truncate font-medium">{attachment.name}</span>
-        <span className="block text-sm text-muted">
+        <span className="block text-sm text-muted-foreground">
           {isError ? 'No longer available' : formatSize(attachment.size)}
         </span>
       </span>
-      {url && <Download className="size-5 shrink-0 text-muted" aria-label="Download" />}
+      {url && <Download className="size-5 shrink-0 text-muted-foreground" aria-label="Download" />}
     </a>
   )
 }

@@ -13,7 +13,7 @@ export function MemberMenu({ member, conversation }: { member: Member; conversat
   return (
     <select
       aria-label={`Manage ${profile.display_name}`}
-      className="h-9 rounded-lg border border-line bg-surface px-2 text-sm"
+      className="h-9 rounded-lg border bg-card px-2 text-sm"
       value=""
       disabled={remove.isPending || setRole.isPending}
       onChange={({ target }) =>

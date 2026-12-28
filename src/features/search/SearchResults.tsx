@@ -23,7 +23,7 @@ export function SearchResults({ query, conversations, onOpen }: Props) {
 
   if (isPending) return <Spinner label="Searching" />
   if (isError) return <LoadError onRetry={() => void refetch()}>Search failed.</LoadError>
-  if (!data.length) return <p className="p-4 text-muted">No messages match “{query}”.</p>
+  if (!data.length) return <p className="p-4 text-muted-foreground">No messages match “{query}”.</p>
 
   return (
     <ul aria-label="Search results" className="px-2">

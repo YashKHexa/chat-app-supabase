@@ -24,7 +24,7 @@ export function LeaveGroup({ conversation }: { conversation: Conversation }) {
   else if (conversation.my_role === 'owner') consequence += ' Another member will become the owner.'
 
   return (
-    <div className="grid gap-3 rounded-xl bg-sunken p-4">
+    <div className="grid gap-3 rounded-xl bg-muted p-4">
       <p>
         Leave {conversation.title}? {consequence}
       </p>

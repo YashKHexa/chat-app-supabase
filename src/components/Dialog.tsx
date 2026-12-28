@@ -28,10 +28,10 @@ export function Dialog({ title, onClose, children }: Props) {
         onClose()
       }}
       onMouseDown={(event) => event.target === event.currentTarget && onClose()}
-      className="m-auto w-full max-w-md rounded-2xl bg-surface text-ink shadow-xl max-sm:mb-0 max-sm:max-w-none max-sm:rounded-b-none"
+      className="m-auto w-full max-w-md rounded-2xl bg-card text-foreground shadow-xl max-sm:mb-0 max-sm:max-w-none max-sm:rounded-b-none"
     >
       <div className="flex max-h-[85dvh] flex-col">
-        <header className="flex items-center justify-between gap-2 border-b border-line py-2 pr-2 pl-5">
+        <header className="flex items-center justify-between gap-2 border-b py-2 pr-2 pl-5">
           <h2 id={titleId} className="text-lg font-semibold">
             {title}
           </h2>

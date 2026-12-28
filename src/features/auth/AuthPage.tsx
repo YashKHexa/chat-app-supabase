@@ -18,19 +18,19 @@ export function AuthPage({ mode }: { mode: 'login' | 'signup' }) {
         </h1>
 
         <GoogleButton />
-        <div className="my-5 flex items-center gap-3 text-sm text-muted">
-          <span className="h-px flex-1 bg-line" />
+        <div className="my-5 flex items-center gap-3 text-sm text-muted-foreground">
+          <span className="h-px flex-1 bg-border" />
           or use your email
-          <span className="h-px flex-1 bg-line" />
+          <span className="h-px flex-1 bg-border" />
         </div>
         <EmailForm signup={signup} />
 
-        <p className="mt-6 text-sm text-muted">
+        <p className="mt-6 text-sm text-muted-foreground">
           {signup ? 'Already have an account?' : 'New to Konvo?'}{' '}
           <Link
             to={signup ? '/login' : '/signup'}
             state={state}
-            className="font-medium text-ink underline underline-offset-4"
+            className="font-medium text-foreground underline underline-offset-4"
           >
             {signup ? 'Sign in' : 'Create an account'}
           </Link>

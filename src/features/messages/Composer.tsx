@@ -38,7 +38,7 @@ export function Composer({ files, setFiles, onSend, onTyping, onStopped }: Props
   return (
     <form
       onSubmit={send}
-      className="border-t border-line bg-surface p-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]"
+      className="border-t bg-card p-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]"
     >
       <SelectedFiles
         files={files}
@@ -60,13 +60,13 @@ export function Composer({ files, setFiles, onSend, onTyping, onStopped }: Props
             event.preventDefault()
             setFiles(addFiles(files, event.clipboardData.files))
           }}
-          className="field-sizing-content max-h-40 min-h-11 min-w-0 flex-1 resize-none rounded-xl bg-sunken px-3.5 py-2.5 placeholder:text-muted"
+          className="field-sizing-content max-h-40 min-h-11 min-w-0 flex-1 resize-none rounded-xl bg-muted px-3.5 py-2.5 placeholder:text-muted-foreground"
         />
         <button
           type="submit"
           aria-label="Send"
           disabled={!canSend}
-          className="grid size-11 shrink-0 place-items-center rounded-xl bg-accent text-on-accent hover:bg-accent-hover disabled:bg-sunken disabled:text-muted"
+          className="grid size-11 shrink-0 place-items-center rounded-xl bg-primary text-primary-foreground hover:bg-primary/85 disabled:bg-muted disabled:text-muted-foreground"
         >
           <SendHorizontal className="size-5" />
         </button>

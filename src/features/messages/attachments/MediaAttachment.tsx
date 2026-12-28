@@ -2,7 +2,7 @@ import type { Attachment } from '../../../lib/types'
 import { FileAttachment } from './FileAttachment'
 import { useFileUrl } from './useFileUrl'
 
-const styles = { video: 'max-h-80 max-w-full rounded-xl bg-sunken', audio: 'w-72 max-w-full' }
+const styles = { video: 'max-h-80 max-w-full rounded-xl bg-muted', audio: 'w-72 max-w-full' }
 
 interface Props {
   attachment: Attachment

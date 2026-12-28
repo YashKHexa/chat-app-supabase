@@ -11,7 +11,7 @@ export function SettingsPage() {
   const navigate = useNavigate()
   return (
     <div className="h-full overflow-y-auto">
-      <header className="sticky top-0 z-10 flex items-center gap-1 border-b border-line bg-surface p-2">
+      <header className="sticky top-0 z-10 flex items-center gap-1 border-b bg-card p-2">
         <IconButton label="Back to chats" onClick={() => void navigate('/')}>
           <ArrowLeft className="size-5" />
         </IconButton>

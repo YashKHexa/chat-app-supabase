@@ -27,6 +27,8 @@ dist-ssr
 .env
 .env.*
 signing_keys.json
+*.pem
+*.key
 
 # Supabase CLI state
 supabase/.temp
@@ -35,3 +37,13 @@ supabase/.branches
 # Test output
 test-results
 playwright-report
+coverage
+
+# Build caches
+*.tsbuildinfo
+__pycache__
+
+# Installed AI skills and agents (see README)
+.claude
+.agents
+.impeccable

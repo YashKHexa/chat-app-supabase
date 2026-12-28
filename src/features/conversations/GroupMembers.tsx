@@ -15,7 +15,7 @@ export function GroupMembers({ conversation }: { conversation: Conversation }) {
 
   if (!members) return <Spinner label="Loading members" />
   return (
-    <section className="grid gap-3 border-t border-line pt-5">
+    <section className="grid gap-3 border-t pt-5">
       <div className="flex items-center justify-between">
         <h3 className="font-semibold">Members ({members.length})</h3>
         {conversation.my_role !== 'member' && (

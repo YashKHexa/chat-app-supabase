@@ -46,7 +46,7 @@ export function MessageList({ conversation, people, outgoingCount, children }: P
           <LoadError onRetry={() => void query.refetch()}>Messages could not be loaded.</LoadError>
         )}
         {query.isSuccess && !messages.length && !outgoingCount && (
-          <p className="p-8 text-center text-muted">No messages yet. Say hello.</p>
+          <p className="p-8 text-center text-muted-foreground">No messages yet. Say hello.</p>
         )}
         <ol aria-label="Messages">
           {messages.map((message, i) => {
@@ -57,7 +57,7 @@ export function MessageList({ conversation, people, outgoingCount, children }: P
             return (
               <Fragment key={message.id}>
                 {newDay && (
-                  <li className="pt-6 pb-1 text-center text-sm font-medium text-muted">{day}</li>
+                  <li className="pt-6 pb-1 text-center text-sm font-medium text-muted-foreground">{day}</li>
                 )}
                 <MessageItem
                   message={message}

@@ -16,7 +16,7 @@ export function ChatLayout() {
     <PresenceProvider userId={me.id}>
       <div className="flex h-full">
         <aside
-          className={`w-full border-r border-line bg-surface md:block md:w-88 md:shrink-0 ${atHome ? '' : 'hidden'}`}
+          className={`w-full border-r bg-card md:block md:w-88 md:shrink-0 ${atHome ? '' : 'hidden'}`}
         >
           <Sidebar />
         </aside>

@@ -7,7 +7,7 @@ function describe(names: string[]) {
 
 export function TypingStatus({ names }: { names: string[] }) {
   return (
-    <p aria-live="polite" className="h-6 truncate px-4 text-sm text-muted">
+    <p aria-live="polite" className="h-6 truncate px-4 text-sm text-muted-foreground">
       {describe(names)}
     </p>
   )

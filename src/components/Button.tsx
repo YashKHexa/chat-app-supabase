@@ -2,9 +2,9 @@ import { LoaderCircle } from 'lucide-react'
 import type { ButtonHTMLAttributes } from 'react'
 
 const styles = {
-  primary: 'bg-accent text-on-accent hover:bg-accent-hover',
-  secondary: 'border border-line bg-surface hover:bg-sunken',
-  danger: 'border border-line bg-surface text-danger hover:bg-sunken',
+  primary: 'bg-primary text-primary-foreground hover:bg-primary/85',
+  secondary: 'border bg-card hover:bg-muted',
+  danger: 'border bg-card text-destructive hover:bg-muted',
 }
 
 interface Props extends ButtonHTMLAttributes<HTMLButtonElement> {

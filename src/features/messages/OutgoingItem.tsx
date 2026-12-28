@@ -14,7 +14,7 @@ export function OutgoingItem({ item, onRetry, onDiscard }: Props) {
       {item.files.map((file, i) => (
         <span
           key={i}
-          className="max-w-[85%] truncate rounded-xl border border-line bg-surface px-3 py-2 text-sm"
+          className="max-w-[85%] truncate rounded-xl border bg-card px-3 py-2 text-sm"
         >
           {file.name}
         </span>
@@ -26,7 +26,7 @@ export function OutgoingItem({ item, onRetry, onDiscard }: Props) {
       )}
       {item.error ? (
         <span role="alert" className="flex flex-wrap justify-end gap-x-3 px-1 text-sm">
-          <span className="text-danger">Not sent. {item.error}</span>
+          <span className="text-destructive">Not sent. {item.error}</span>
           <button type="button" className="font-medium underline" onClick={onRetry}>
             Send again
           </button>
@@ -35,7 +35,7 @@ export function OutgoingItem({ item, onRetry, onDiscard }: Props) {
           </button>
         </span>
       ) : (
-        <span className="px-1 text-xs text-muted">Sending…</span>
+        <span className="px-1 text-xs text-muted-foreground">Sending…</span>
       )}
     </li>
   )

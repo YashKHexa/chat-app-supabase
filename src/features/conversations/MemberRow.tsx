@@ -23,7 +23,7 @@ export function MemberRow({ member, conversation }: { member: Member; conversati
           {profile.display_name}
           {profile.id === me.id && ' (you)'}
         </span>
-        <span className="block truncate text-sm text-muted">
+        <span className="block truncate text-sm text-muted-foreground">
           @{profile.username}
           {roleNames[role]}
         </span>

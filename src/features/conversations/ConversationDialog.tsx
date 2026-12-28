@@ -30,7 +30,7 @@ export function ConversationDialog({ conversation, onClose }: Props) {
         <div className="flex items-center gap-4">
           <Avatar name={conversation.title} path={conversation.avatar_path} size="lg" />
           {conversation.other_username && (
-            <p className="text-muted">@{conversation.other_username}</p>
+            <p className="text-muted-foreground">@{conversation.other_username}</p>
           )}
         </div>
         <MuteToggle conversation={conversation} />
