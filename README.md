@@ -74,7 +74,8 @@ UI UX Pro Max needs Python 3. The rules for using them are in `CLAUDE.md`.
    - **Auth > Sessions:** access token expiry time 900 seconds.
    - **Auth > Google:** add the client ID and secret.
    - **Realtime > Settings:** turn off public access.
-5. Build with `npm run build` and publish `dist/` to a static host that sends unknown paths to `index.html`.
+5. In Cloudflare, create a Worker named `konvo` from this repo. Build command `npm run build`, deploy command `npx wrangler deploy`. Add `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` as build variables.
+6. Put the site's address in **Auth > URL Configuration** (step 4).
 
 ### Push notifications
 

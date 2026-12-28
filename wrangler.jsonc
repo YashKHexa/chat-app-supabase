@@ -1,0 +1,10 @@
+{
+  // Must match the project name in Cloudflare.
+  "name": "konvo",
+  "compatibility_date": "2026-12-28",
+  "assets": {
+    "directory": "./dist",
+    // Unknown paths open the app, which does its own routing.
+    "not_found_handling": "single-page-application"
+  }
+}

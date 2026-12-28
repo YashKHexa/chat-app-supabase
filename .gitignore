@@ -30,6 +30,9 @@ signing_keys.json
 *.pem
 *.key
 
+# Cloudflare CLI state
+.wrangler
+
 # Supabase CLI state
 supabase/.temp
 supabase/.branches
