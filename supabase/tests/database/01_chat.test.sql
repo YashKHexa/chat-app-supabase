@@ -17,9 +17,10 @@ insert into auth.users (id, email) values
   ('c0000000-0000-4000-8000-000000000003', 'carol@test.local'),
   ('d0000000-0000-4000-8000-000000000004', 'dave@test.local');
 update public.profiles set
-  username = split_part(u.email, '@', 1), display_name = initcap(split_part(u.email, '@', 1)),
+  username = split_part(u.email, '@', 1) || '_pgtap', display_name = initcap(split_part(u.email, '@', 1)),
   onboarded_at = now()
-from auth.users u where u.id = profiles.id and u.email like '%@test.local';
+from auth.users u
+where u.id = profiles.id and u.email in ('alice@test.local', 'bob@test.local', 'carol@test.local', 'dave@test.local');
 
 create table tests.ids (name text primary key, id uuid);
 grant all on tests.ids to authenticated;
@@ -159,7 +160,7 @@ select is((select display_name from public.profiles where id = 'b0000000-0000-40
 select throws_ok($$update public.profiles set avatar_path = 'b0000000-0000-4000-8000-000000000002/x.png' where id = auth.uid()$$,
   '23514', null, 'an avatar must be in the user''s own folder');
 select is((select count(*)::int from public.search_people('%')), 0, 'a wildcard does not list everyone');
-select is((select username from public.search_people('@bo')), 'bob', 'people are found by username');
+select is((select username from public.search_people('@bob_pg')), 'bob_pgtap', 'people are found by username');
 
 select * from finish();
 rollback;
