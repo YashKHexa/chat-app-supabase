@@ -1,5 +1,5 @@
-import type { LucideIcon } from "lucide-react";
-import type { ReactNode } from "react";
+import type { LucideIcon } from 'lucide-react'
+import type { ReactNode } from 'react'
 import {
   Empty,
   EmptyContent,
@@ -7,22 +7,17 @@ import {
   EmptyHeader,
   EmptyMedia,
   EmptyTitle,
-} from "./ui/empty";
+} from './ui/empty'
 
 interface Props {
-  icon: LucideIcon;
-  title: string;
-  description?: string;
+  icon: LucideIcon
+  title: string
+  description?: string
   /** A button for the next step. */
-  children?: ReactNode;
+  children?: ReactNode
 }
 
-export function EmptyState({
-  icon: Icon,
-  title,
-  description,
-  children,
-}: Props) {
+export function EmptyState({ icon: Icon, title, description, children }: Props) {
   return (
     <Empty>
       <EmptyHeader>
@@ -34,5 +29,5 @@ export function EmptyState({
       </EmptyHeader>
       {children && <EmptyContent>{children}</EmptyContent>}
     </Empty>
-  );
+  )
 }

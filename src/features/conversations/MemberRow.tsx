@@ -15,7 +15,13 @@ import { MemberMenu } from './MemberMenu'
 
 const roleNames = { owner: 'Owner', admin: 'Admin', member: '' }
 
-export function MemberRow({ member, conversation }: { member: Member; conversation: Conversation }) {
+export function MemberRow({
+  member,
+  conversation,
+}: {
+  member: Member
+  conversation: Conversation
+}) {
   const me = useMe()
   const online = useOnlineUsers()
   const { profile, role } = member

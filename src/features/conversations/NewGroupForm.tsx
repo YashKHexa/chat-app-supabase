@@ -15,9 +15,7 @@ export function NewGroupForm({ onCreated }: { onCreated: (id: string) => void })
 
   const toggle = (person: PersonSummary) =>
     setPeople(
-      userIds.includes(person.id)
-        ? people.filter((p) => p.id !== person.id)
-        : [...people, person],
+      userIds.includes(person.id) ? people.filter((p) => p.id !== person.id) : [...people, person],
     )
 
   function submit(event: FormEvent) {

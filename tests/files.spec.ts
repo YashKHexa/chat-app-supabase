@@ -14,15 +14,15 @@ test('files reach members only', async ({ browser }) => {
     { name: 'notes.txt', mimeType: 'text/plain', buffer: Buffer.from('hello') },
     { name: 'page.html', mimeType: 'text/html', buffer: Buffer.from('<b>no</b>') },
   ])
-  await expect(alice.page.getByText('page.html is a type of file that cannot be sent.')).toBeVisible()
+  await expect(
+    alice.page.getByText('page.html is a type of file that cannot be sent.'),
+  ).toBeVisible()
   await alice.page.getByRole('button', { name: 'Send', exact: true }).click()
 
   await openChat(bob, 'Alice')
   const picture = messages(bob).getByRole('img', { name: 'photo é.png' })
   await expect(picture).toBeVisible()
-  await expect
-    .poll(() => picture.evaluate((img: HTMLImageElement) => img.naturalWidth))
-    .toBe(192)
+  await expect.poll(() => picture.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBe(192)
   await expect(messages(bob).getByText('notes.txt')).toBeVisible()
 
   // Carol knows the exact path, but storage refuses to hand out a link.

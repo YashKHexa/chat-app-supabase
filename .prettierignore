@@ -1,0 +1,4 @@
+# Written by tools
+package-lock.json
+skills-lock.json
+src/lib/database.types.ts

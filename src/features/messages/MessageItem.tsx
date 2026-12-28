@@ -50,10 +50,7 @@ export function MessageItem({ message, sender, mine, showSender, day, first, las
           </MessageAvatar>
         )}
         <MessageContent
-          className={cn(
-            'w-auto max-w-[min(85%,36rem)] gap-1',
-            mine ? 'items-end' : 'items-start',
-          )}
+          className={cn('w-auto max-w-[min(85%,36rem)] gap-1', mine ? 'items-end' : 'items-start')}
         >
           <MessageHeader className={cn(!(withSender && first) && 'sr-only')}>
             {mine ? 'You' : name}

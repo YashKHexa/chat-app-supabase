@@ -16,9 +16,7 @@ export function SearchResult({ result, chat, onOpen }: Props) {
   const sender = result.sender_id === me.id ? 'You' : (result.sender_name ?? 'Deleted user')
 
   return (
-    <Item
-      render={<Link to={`/c/${result.conversation_id}?m=${result.id}`} onClick={onOpen} />}
-    >
+    <Item render={<Link to={`/c/${result.conversation_id}?m=${result.id}`} onClick={onOpen} />}>
       <ItemContent className="min-w-0">
         <ItemTitle className="w-full">
           <span className="flex-1 truncate">

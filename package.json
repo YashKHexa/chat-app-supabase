@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
+    "format": "prettier --write .",
     "preview": "vite preview",
     "test:db": "supabase test db",
     "test:e2e": "playwright test"
@@ -32,6 +33,7 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
     "oxlint": "^1.98.0",
+    "prettier": "3.10.3",
     "shadcn": "^4.24.1",
     "supabase": "^3.8.0",
     "tailwindcss": "^4.3.5",

@@ -13,7 +13,13 @@ import type { Conversation, Member } from '@/lib/types'
 import { useRemoveMember, useSetRole } from './actions'
 
 /** What the current user may do with another member. The database enforces the same rules. */
-export function MemberMenu({ member, conversation }: { member: Member; conversation: Conversation }) {
+export function MemberMenu({
+  member,
+  conversation,
+}: {
+  member: Member
+  conversation: Conversation
+}) {
   const remove = useRemoveMember(conversation.id)
   const setRole = useSetRole(conversation.id)
   const [removing, setRemoving] = useState(false)

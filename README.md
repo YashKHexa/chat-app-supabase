@@ -16,12 +16,12 @@ npm run dev           # http://localhost:5173
 
 Create `.env.local` first:
 
-| Name | Value |
-|---|---|
-| `VITE_SUPABASE_URL` | Project URL. Locally `http://127.0.0.1:54321` |
+| Name                            | Value                                                      |
+| ------------------------------- | ---------------------------------------------------------- |
+| `VITE_SUPABASE_URL`             | Project URL. Locally `http://127.0.0.1:54321`              |
 | `VITE_SUPABASE_PUBLISHABLE_KEY` | Starts with `sb_publishable_`. Never use a secret key here |
-| `VITE_VAPID_PUBLIC_KEY` | Optional. Turns on push notifications |
-| `VITE_TURNSTILE_SITE_KEY` | Optional. Turns on the CAPTCHA |
+| `VITE_VAPID_PUBLIC_KEY`         | Optional. Turns on push notifications                      |
+| `VITE_TURNSTILE_SITE_KEY`       | Optional. Turns on the CAPTCHA                             |
 
 ## Test it
 
@@ -31,6 +31,14 @@ npm run test:e2e    # two people chatting in real browsers
 ```
 
 Both need the local stack running.
+
+## Format it
+
+Prettier runs when you save, if your editor has the extension. For every file at once:
+
+```sh
+npm run format
+```
 
 ## Where things are
 
@@ -88,6 +96,7 @@ UI UX Pro Max needs Python 3. The rules for using them are in `CLAUDE.md`.
    select vault.create_secret('https://<ref>.supabase.co', 'project_url');
    select vault.create_secret('<the same FUNCTION_SHARED_SECRET>', 'function_shared_secret');
    ```
+
 4. Set `VITE_VAPID_PUBLIC_KEY` and build again.
 
 ## Accounts without email

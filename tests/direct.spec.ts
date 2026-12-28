@@ -1,10 +1,20 @@
 import { expect, test } from '@playwright/test'
-import { addMessages, chats, messages, newUser, openChat, send, startDirectChat } from './helpers.ts'
+import {
+  addMessages,
+  chats,
+  messages,
+  newUser,
+  openChat,
+  send,
+  startDirectChat,
+} from './helpers.ts'
 
 test('two people chat live', async ({ browser }) => {
   const [alice, bob] = await Promise.all([newUser(browser, 'Alice'), newUser(browser, 'Bob')])
   await startDirectChat(alice, bob)
-  await expect(alice.page.getByRole('region', { name: 'Bob' }).getByText('Online').last()).toBeVisible()
+  await expect(
+    alice.page.getByRole('region', { name: 'Bob' }).getByText('Online').last(),
+  ).toBeVisible()
 
   await send(alice, 'Hello Bob')
   await expect(messages(alice).getByText('Hello Bob')).toBeVisible()

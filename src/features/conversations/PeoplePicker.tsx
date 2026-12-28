@@ -29,12 +29,7 @@ export function PeoplePicker({ onPick, selected, exclude = [], disabled, autoFoc
 
   return (
     <div className="flex flex-col gap-2">
-      <SearchInput
-        label="Name or username"
-        value={text}
-        onChange={setText}
-        autoFocus={autoFocus}
-      />
+      <SearchInput label="Name or username" value={text} onChange={setText} autoFocus={autoFocus} />
       <div className="min-h-48" aria-live="polite">
         {message && <p className="p-3 text-sm text-muted-foreground">{message}</p>}
         {!message && !people.length && <RowSkeletons label="Searching" />}
