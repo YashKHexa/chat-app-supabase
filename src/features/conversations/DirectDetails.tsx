@@ -1,5 +1,7 @@
 import { UserAvatar } from '@/components/UserAvatar'
+import { Separator } from '@/components/ui/separator'
 import type { Conversation } from '@/lib/types'
+import { DeleteConversation } from './DeleteConversation'
 import { MuteToggle } from './MuteToggle'
 
 export function DirectDetails({ conversation }: { conversation: Conversation }) {
@@ -14,6 +16,8 @@ export function DirectDetails({ conversation }: { conversation: Conversation }) 
         </div>
       </div>
       <MuteToggle conversation={conversation} />
+      <Separator />
+      <DeleteConversation conversation={conversation} />
     </div>
   )
 }

@@ -25,14 +25,14 @@ export type Database = {
           Tables: {
             "conversation_members": {
                   Row: {
-                    "conversation_id": string,"joined_at": string,"last_read_at": string,"muted": boolean,"role": Database["public"]['Enums']["member_role"],"user_id": string
+                    "cleared_at": string | null,"conversation_id": string,"hidden": boolean,"joined_at": string,"last_read_at": string,"muted": boolean,"role": Database["public"]['Enums']["member_role"],"user_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "conversation_id": string,"joined_at"?: string,"last_read_at"?: string,"muted"?: boolean,"role"?: Database["public"]['Enums']["member_role"],"user_id": string
+                    "cleared_at"?: string | null,"conversation_id": string,"hidden"?: boolean,"joined_at"?: string,"last_read_at"?: string,"muted"?: boolean,"role"?: Database["public"]['Enums']["member_role"],"user_id": string
                   }
                   Update: {
-                    "conversation_id"?: string,"joined_at"?: string,"last_read_at"?: string,"muted"?: boolean,"role"?: Database["public"]['Enums']["member_role"],"user_id"?: string
+                    "cleared_at"?: string | null,"conversation_id"?: string,"hidden"?: boolean,"joined_at"?: string,"last_read_at"?: string,"muted"?: boolean,"role"?: Database["public"]['Enums']["member_role"],"user_id"?: string
                   }
                   Relationships: [
                     {
@@ -143,6 +143,9 @@ isOneToOne: false
                            },
 "create_group":
 { Args: { "p_title": string,"p_user_ids": (string)[] }; Returns: string
+                           },
+"delete_conversation":
+{ Args: { "p_conversation_id": string }; Returns: undefined
                            },
 "delete_message":
 { Args: { "p_message_id": string }; Returns: undefined

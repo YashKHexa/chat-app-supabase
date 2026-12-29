@@ -18,6 +18,8 @@ export default defineConfig({
       VITE_SUPABASE_URL: 'http://127.0.0.1:54321',
       // The default key of every local Supabase stack. Not a secret.
       VITE_SUPABASE_PUBLISHABLE_KEY: 'sb_publishable_ACJWlzQHlZjBrEguHvfOxg_3BJgxAaH',
+      // No CAPTCHA, even when .env.local has a key.
+      VITE_TURNSTILE_SITE_KEY: '',
     },
   },
 })

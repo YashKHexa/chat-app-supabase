@@ -40,6 +40,8 @@ export function saveMessage(queryClient: QueryClient, message: Message) {
   queryClient.setQueryData<Pages>(['messages', message.conversation_id], (data) => {
     if (!data) return data
     const known = data.pages.some((page) => page.some((m) => m.id === message.id))
+    // Changed but not loaded: further back in the history, or from before the chat was deleted.
+    if (!known && (message.edited_at || message.deleted_at)) return data
     const pages = known
       ? data.pages.map((page) => page.map((m) => (m.id === message.id ? message : m)))
       : data.pages.map((page, i) =>

@@ -29,7 +29,9 @@ export function useUserChannel(userId: string) {
             const open = matchPath('/c/:id', window.location.pathname)?.params.id
             if (open === id) {
               void navigate('/', { replace: true })
-              toast.add({ title: 'You are no longer in that group.', type: 'info' })
+              if (payload.actor_id !== userId) {
+                toast.add({ title: 'You are no longer in that group.', type: 'info' })
+              }
             }
             queryClient.removeQueries({ queryKey: ['messages', id] })
             queryClient.removeQueries({ queryKey: ['members', id] })
