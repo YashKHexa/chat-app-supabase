@@ -25,14 +25,14 @@ export type Database = {
           Tables: {
             "conversation_members": {
                   Row: {
-                    "cleared_at": string | null,"conversation_id": string,"hidden": boolean,"joined_at": string,"last_read_at": string,"muted": boolean,"role": Database["public"]['Enums']["member_role"],"user_id": string
+                    "cleared_at": string | null,"conversation_id": string,"hidden": boolean,"joined_at": string,"last_delivered_at": string,"last_read_at": string,"muted": boolean,"role": Database["public"]['Enums']["member_role"],"user_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "cleared_at"?: string | null,"conversation_id": string,"hidden"?: boolean,"joined_at"?: string,"last_read_at"?: string,"muted"?: boolean,"role"?: Database["public"]['Enums']["member_role"],"user_id": string
+                    "cleared_at"?: string | null,"conversation_id": string,"hidden"?: boolean,"joined_at"?: string,"last_delivered_at"?: string,"last_read_at"?: string,"muted"?: boolean,"role"?: Database["public"]['Enums']["member_role"],"user_id": string
                   }
                   Update: {
-                    "cleared_at"?: string | null,"conversation_id"?: string,"hidden"?: boolean,"joined_at"?: string,"last_read_at"?: string,"muted"?: boolean,"role"?: Database["public"]['Enums']["member_role"],"user_id"?: string
+                    "cleared_at"?: string | null,"conversation_id"?: string,"hidden"?: boolean,"joined_at"?: string,"last_delivered_at"?: string,"last_read_at"?: string,"muted"?: boolean,"role"?: Database["public"]['Enums']["member_role"],"user_id"?: string
                   }
                   Relationships: [
                     {
@@ -163,6 +163,9 @@ isOneToOne: false
                            },
 "list_orphaned_attachments":
 { Args: { "p_limit": number }; Returns: string[]
+                           },
+"mark_delivered":
+{ Args: Record<PropertyKey, never>; Returns: undefined
                            },
 "mark_read":
 { Args: { "p_conversation_id": string,"p_up_to": string }; Returns: undefined

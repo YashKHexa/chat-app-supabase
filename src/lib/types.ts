@@ -34,6 +34,10 @@ export interface Conversation {
 export interface Member {
   user_id: string
   role: MemberRole
+  joined_at: string
+  /** Everything up to these moments has reached them, or was read by them. */
+  last_delivered_at: string
+  last_read_at: string
   profile: PersonSummary
 }
 

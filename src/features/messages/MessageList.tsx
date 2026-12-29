@@ -3,20 +3,21 @@ import { useMemo, type ReactNode } from 'react'
 import { EmptyState } from '@/components/EmptyState'
 import { LoadError } from '@/components/LoadError'
 import { MessageScrollerProvider } from '@/components/ui/message-scroller'
-import type { Conversation, PersonSummary } from '@/lib/types'
+import type { Conversation, Member } from '@/lib/types'
 import { MessageLog } from './MessageLog'
 import { oldestFirst, useMessages } from './queries'
 import { ThreadSkeleton } from './ThreadSkeleton'
 
 interface Props {
   conversation: Conversation
-  people: Map<string, PersonSummary>
+  people: Map<string, Member>
   outgoingCount: number
-  /** Messages that are still being sent. */
+  typing: boolean
+  /** What comes after the messages: the ones still being sent, and who is typing. */
   children: ReactNode
 }
 
-export function MessageList({ conversation, people, outgoingCount, children }: Props) {
+export function MessageList({ conversation, people, outgoingCount, typing, children }: Props) {
   const query = useMessages(conversation.id)
   const messages = useMemo(() => oldestFirst(query.data), [query.data])
 
@@ -28,7 +29,7 @@ export function MessageList({ conversation, people, outgoingCount, children }: P
       </div>
     )
   }
-  if (!messages.length && !outgoingCount) {
+  if (!messages.length && !outgoingCount && !typing) {
     return (
       <div className="flex h-full">
         <EmptyState

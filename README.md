@@ -2,7 +2,7 @@
 
 Realtime chat built with React and Supabase. There is no custom backend: Supabase handles accounts, data, live updates, files and notifications.
 
-One-to-one chats, groups, file sharing, typing indicators, online status, unread counts, message search and push notifications.
+One-to-one chats, groups, file sharing, typing indicators, sent, delivered and seen ticks, online status, unread counts, message search and push notifications.
 
 ## Run it locally
 

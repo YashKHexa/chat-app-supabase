@@ -10,6 +10,7 @@ import { useDebounced } from '@/lib/useDebounced'
 import { ConversationList } from './ConversationList'
 import { NewChatDialog } from './NewChatDialog'
 import { useConversations } from './queries'
+import { useMarkDelivered } from './useMarkDelivered'
 import { useUnreadTitle } from './useUnreadTitle'
 
 export function Sidebar() {
@@ -19,6 +20,7 @@ export function Sidebar() {
   const [text, setText] = useState('')
   const query = useDebounced(text.trim())
   useUnreadTitle(conversations)
+  useMarkDelivered(conversations)
 
   return (
     <div className="flex h-full flex-col">

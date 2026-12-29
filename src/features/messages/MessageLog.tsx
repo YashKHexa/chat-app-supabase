@@ -9,16 +9,17 @@ import {
 import { Spinner } from '@/components/ui/spinner'
 import { useMe } from '@/features/auth/session'
 import { formatDay } from '@/lib/format'
-import type { Conversation, Message, PersonSummary } from '@/lib/types'
+import type { Conversation, Member, Message } from '@/lib/types'
 import { MessageItem } from './MessageItem'
 import { isSameBurst, type useMessages } from './queries'
+import { receiptOf } from './receipt'
 import { useJumpToMessage } from './useJumpToMessage'
 import { useLoadOlder } from './useLoadOlder'
 import { useMarkRead } from './useMarkRead'
 
 interface Props {
   conversation: Conversation
-  people: Map<string, PersonSummary>
+  people: Map<string, Member>
   messages: Message[]
   query: ReturnType<typeof useMessages>
   outgoingCount: number
@@ -55,8 +56,9 @@ export function MessageLog(props: Props) {
               <MessageItem
                 key={message.id}
                 message={message}
-                sender={people.get(message.sender_id ?? '')}
+                sender={people.get(message.sender_id ?? '')?.profile}
                 mine={message.sender_id === me.id}
+                receipt={receiptOf(message, people)}
                 showSender={conversation.type === 'group'}
                 day={newDay ? day : undefined}
                 first={newDay || !isSameBurst(previous, message)}

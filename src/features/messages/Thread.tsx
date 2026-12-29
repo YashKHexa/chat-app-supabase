@@ -2,7 +2,6 @@ import { cn } from 'cn'
 import { useMemo, useState } from 'react'
 import { useMe } from '@/features/auth/session'
 import { useMembers } from '@/features/conversations/queries'
-import { TypingStatus } from '@/features/presence/TypingStatus'
 import { useTyping } from '@/features/presence/useTyping'
 import { hueStyle } from '@/lib/hue'
 import type { Conversation } from '@/lib/types'
@@ -11,6 +10,7 @@ import { Composer } from './Composer'
 import { MessageList } from './MessageList'
 import { OutgoingItem } from './OutgoingItem'
 import { ThreadHeader } from './ThreadHeader'
+import { TypingBubble } from './TypingBubble'
 import { useConversationChannel } from './useConversationChannel'
 import { useOutbox } from './useOutbox'
 
@@ -23,9 +23,11 @@ export function Thread({ conversation }: { conversation: Conversation }) {
   useConversationChannel(conversation.id)
 
   const people = useMemo(
-    () => new Map(members?.map((member) => [member.user_id, member.profile])),
+    () => new Map(members?.map((member) => [member.user_id, member])),
     [members],
   )
+
+  const typists = typing.flatMap((id) => people.get(id)?.profile ?? [])
 
   return (
     <section
@@ -40,7 +42,12 @@ export function Thread({ conversation }: { conversation: Conversation }) {
     >
       <ThreadHeader conversation={conversation} memberCount={members?.length} />
       <div className="min-h-0 flex-1">
-        <MessageList conversation={conversation} people={people} outgoingCount={outgoing.length}>
+        <MessageList
+          conversation={conversation}
+          people={people}
+          outgoingCount={outgoing.length}
+          typing={typists.length > 0}
+        >
           {outgoing.map((item) => (
             <OutgoingItem
               key={item.id}
@@ -49,9 +56,11 @@ export function Thread({ conversation }: { conversation: Conversation }) {
               onDiscard={() => discard(item)}
             />
           ))}
+          {typists.length > 0 && (
+            <TypingBubble people={typists} showSender={conversation.type === 'group'} />
+          )}
         </MessageList>
       </div>
-      <TypingStatus names={typing.flatMap((id) => people.get(id)?.display_name ?? [])} />
       <Composer
         files={files}
         setFiles={setFiles}

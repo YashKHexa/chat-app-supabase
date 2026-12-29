@@ -16,11 +16,14 @@ import { AttachmentView } from './attachments/AttachmentView'
 import { EditMessageForm } from './EditMessageForm'
 import { MessageBubble } from './MessageBubble'
 import { MessageMenu } from './MessageMenu'
+import type { Receipt } from './receipt'
+import { ReceiptIcon } from './ReceiptIcon'
 
 interface Props {
   message: Message
   sender: PersonSummary | undefined
   mine: boolean
+  receipt: Receipt
   /** Names and pictures are only useful in groups. */
   showSender: boolean
   /** Set on the first message of a day. */
@@ -30,7 +33,16 @@ interface Props {
   last: boolean
 }
 
-export function MessageItem({ message, sender, mine, showSender, day, first, last }: Props) {
+export function MessageItem({
+  message,
+  sender,
+  mine,
+  receipt,
+  showSender,
+  day,
+  first,
+  last,
+}: Props) {
   const [editing, setEditing] = useState(false)
   const name = sender?.display_name ?? 'Deleted user'
   const withSender = showSender && !mine
@@ -69,6 +81,7 @@ export function MessageItem({ message, sender, mine, showSender, day, first, las
             <MessageFooter className="font-normal tabular-nums">
               <time dateTime={message.created_at}>{formatTime(message.created_at)}</time>
               {edited && <span>&nbsp;· Edited</span>}
+              {mine && !message.deleted_at && <ReceiptIcon receipt={receipt} />}
             </MessageFooter>
           )}
         </MessageContent>
