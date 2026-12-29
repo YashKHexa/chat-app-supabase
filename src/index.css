@@ -5,7 +5,7 @@
 /* src/features/theme puts the dark class on the page. */
 @custom-variant dark (&:is(.dark *));
 
-/* shadcn's token names with Konvo's colours, plus one of our own: online. */
+/* shadcn's token names with Konvo's colours, plus two of our own: online and seen. */
 :root {
   color-scheme: light;
   --radius: 0.75rem;
@@ -28,6 +28,7 @@
   --input: #dde0e5;
   --ring: #b87400;
   --online: #1e8e5a;
+  --seen: #1d4ed8;
 }
 
 .dark {
@@ -49,19 +50,31 @@
   --input: #2d323a;
   --ring: #f6a821;
   --online: #43c384;
+  --seen: #7cb0ff;
 }
 
-/* The chat area, in the person's or group's colour. The messages sit on a calmer panel in the middle. */
+/* The chat area: a soft wash of the person's or group's colour, calmer towards the middle. */
 @utility bg-chat {
-  --border: oklch(0.84 0.05 var(--hue));
-  --panel: oklch(0.97 0.014 var(--hue));
-  background: linear-gradient(var(--panel), var(--panel)) center / min(100%, 58rem) no-repeat;
-  background-color: oklch(0.93 0.035 var(--hue));
+  --border: oklch(0.89 0.03 var(--hue));
+  --calm: oklch(0.985 0.008 var(--hue) / 0.85);
+  --wash: 0.94 0.04;
+  background:
+    radial-gradient(var(--calm), transparent),
+    linear-gradient(
+      150deg,
+      oklch(var(--wash) calc(var(--hue) - 20)),
+      oklch(var(--wash) calc(var(--hue) + 20))
+    );
   @variant dark {
-    --border: oklch(0.38 0.05 var(--hue));
-    --panel: oklch(0.19 0.02 var(--hue));
-    background-color: oklch(0.25 0.04 var(--hue));
+    --border: oklch(0.34 0.03 var(--hue));
+    --calm: oklch(0.17 0.015 var(--hue) / 0.85);
+    --wash: 0.26 0.045;
   }
+}
+
+/* Your own bubbles are amber in both themes. */
+[data-slot='bubble'][data-variant='default'] {
+  --seen: #1d4ed8;
 }
 
 @theme inline {
@@ -86,6 +99,7 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-online: var(--online);
+  --color-seen: var(--seen);
   --font-heading: var(--font-sans);
   --animate-typing: typing 1.2s ease-in-out infinite;
   --radius-sm: calc(var(--radius) * 0.6);

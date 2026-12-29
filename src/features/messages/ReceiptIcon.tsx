@@ -1,13 +1,15 @@
 import { cn } from 'cn'
-import { Check, CheckCheck } from 'lucide-react'
+import { Check, CheckCheck, Clock } from 'lucide-react'
 import type { Receipt } from './receipt'
 
-/** One tick for sent, two for delivered, two coloured ones for seen. */
+const icons = { 'Sending…': Clock, Sent: Check, Delivered: CheckCheck, Seen: CheckCheck }
+
+/** One tick for sent, two for delivered, two blue ones for seen. */
 export function ReceiptIcon({ receipt }: { receipt: Receipt }) {
-  const Icon = receipt === 'Sent' ? Check : CheckCheck
+  const Icon = icons[receipt]
   return (
-    <span title={receipt} className={cn('ml-1', receipt === 'Seen' && 'text-ring')}>
-      <Icon aria-hidden className="size-4" />
+    <span title={receipt} className={cn(receipt === 'Seen' && 'text-seen')}>
+      <Icon aria-hidden className={receipt === 'Sending…' ? 'size-3' : 'size-4'} />
       <span className="sr-only">{receipt}</span>
     </span>
   )

@@ -1,6 +1,7 @@
 import { Button } from '@/components/ui/button'
 import { Message, MessageContent, MessageFooter } from '@/components/ui/message'
 import { MessageScrollerItem } from '@/components/ui/message-scroller'
+import { MessageMeta } from './MessageMeta'
 import { PendingFile } from './attachments/PendingFile'
 import { TextBubble } from './TextBubble'
 import type { Outgoing } from './useOutbox'
@@ -13,6 +14,7 @@ interface Props {
 
 /** A message that is still being sent, or that failed. */
 export function OutgoingItem({ item, onRetry, onDiscard }: Props) {
+  const meta = <MessageMeta time={item.createdAt} receipt="Sending…" />
   return (
     <MessageScrollerItem className="pt-1">
       <Message align="end">
@@ -20,8 +22,10 @@ export function OutgoingItem({ item, onRetry, onDiscard }: Props) {
           {item.files.map((file, i) => (
             <PendingFile key={i} file={file} state={item.error ? 'error' : 'uploading'} />
           ))}
-          {item.body && <TextBubble text={item.body} mine first last pop className="opacity-70" />}
-          {item.error ? (
+          {item.body && (
+            <TextBubble text={item.body} mine first last meta={!item.error && meta} pop />
+          )}
+          {item.error && (
             <MessageFooter role="alert" className="flex-wrap text-destructive">
               Not sent. {item.error}
               <Button variant="link" size="sm" onClick={onRetry}>
@@ -31,8 +35,9 @@ export function OutgoingItem({ item, onRetry, onDiscard }: Props) {
                 Remove
               </Button>
             </MessageFooter>
-          ) : (
-            <MessageFooter className="font-normal">Sending…</MessageFooter>
+          )}
+          {!item.error && !item.body && (
+            <MessageFooter className="font-normal">{meta}</MessageFooter>
           )}
         </MessageContent>
       </Message>

@@ -1,6 +1,6 @@
 import type { Member, Message } from '@/lib/types'
 
-export type Receipt = 'Sent' | 'Delivered' | 'Seen'
+export type Receipt = 'Sending…' | 'Sent' | 'Delivered' | 'Seen'
 
 /** How far a message got. In a group, that is as far as it got with everyone. */
 export function receiptOf(

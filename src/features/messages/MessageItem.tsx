@@ -5,19 +5,17 @@ import {
   Message as MessageRow,
   MessageAvatar,
   MessageContent,
-  MessageFooter,
   MessageHeader,
 } from '@/components/ui/message'
 import { MessageScrollerItem } from '@/components/ui/message-scroller'
 import { UserAvatar } from '@/components/UserAvatar'
-import { formatTime } from '@/lib/format'
 import type { Message, PersonSummary } from '@/lib/types'
 import { AttachmentView } from './attachments/AttachmentView'
 import { EditMessageForm } from './EditMessageForm'
 import { MessageBubble } from './MessageBubble'
 import { MessageMenu } from './MessageMenu'
+import { MessageMeta } from './MessageMeta'
 import type { Receipt } from './receipt'
-import { ReceiptIcon } from './ReceiptIcon'
 
 interface Props {
   message: Message
@@ -51,8 +49,10 @@ export function MessageItem({
   return (
     <MessageScrollerItem messageId={message.id} className={first ? 'pt-3' : 'pt-0.5'}>
       {day && (
-        <Marker variant="separator" className="pt-2 pb-4">
-          <MarkerContent>{day}</MarkerContent>
+        <Marker className="justify-center pt-1 pb-4">
+          <MarkerContent className="rounded-full bg-card/80 px-3 py-1 text-xs font-medium shadow-xs">
+            {day}
+          </MarkerContent>
         </Marker>
       )}
       <MessageRow align={mine ? 'end' : 'start'}>
@@ -75,14 +75,21 @@ export function MessageItem({
           {editing ? (
             <EditMessageForm message={message} onDone={() => setEditing(false)} />
           ) : (
-            <MessageBubble message={message} mine={mine} first={first} last={last} />
-          )}
-          {(last || edited) && (
-            <MessageFooter className="font-normal tabular-nums">
-              <time dateTime={message.created_at}>{formatTime(message.created_at)}</time>
-              {edited && <span>&nbsp;· Edited</span>}
-              {mine && !message.deleted_at && <ReceiptIcon receipt={receipt} />}
-            </MessageFooter>
+            <MessageBubble
+              message={message}
+              mine={mine}
+              first={first}
+              last={last}
+              meta={
+                (last || edited) && (
+                  <MessageMeta
+                    time={message.created_at}
+                    edited={edited}
+                    receipt={mine && !message.deleted_at ? receipt : undefined}
+                  />
+                )
+              }
+            />
           )}
         </MessageContent>
         {mine && !message.deleted_at && !editing && (

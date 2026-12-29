@@ -13,7 +13,7 @@ export function ThreadSkeleton() {
       {widths.map((width, i) => (
         <Skeleton
           key={width}
-          className={cn('h-10 max-w-4/5 rounded-xl', width, i % 2 === 1 && 'self-end')}
+          className={cn('h-10 max-w-4/5 rounded-2xl', width, i % 2 === 1 && 'self-end')}
         />
       ))}
     </div>

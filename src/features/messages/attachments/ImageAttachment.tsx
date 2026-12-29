@@ -15,14 +15,14 @@ export function ImageAttachment({ attachment }: { attachment: Attachment }) {
     aspectRatio: `${width} / ${height}`,
     width: Math.min(MAX_SIDE, (MAX_SIDE * width) / height),
   }
-  if (!url) return <Skeleton style={size} className="max-w-full rounded-xl" />
+  if (!url) return <Skeleton style={size} className="max-w-full rounded-2xl" />
   return (
     <a
       href={url}
       target="_blank"
       rel="noreferrer"
       style={size}
-      className="block max-w-full overflow-hidden rounded-xl bg-muted"
+      className="block max-w-full overflow-hidden rounded-2xl bg-muted"
     >
       <img src={url} alt={attachment.name} loading="lazy" className="size-full object-cover" />
     </a>

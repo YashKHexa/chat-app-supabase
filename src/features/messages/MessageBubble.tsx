@@ -1,6 +1,8 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { Bubble, BubbleContent } from '@/components/ui/bubble'
+import { MessageFooter } from '@/components/ui/message'
 import type { Message } from '@/lib/types'
+import { BubbleMeta } from './BubbleMeta'
 import { TextBubble } from './TextBubble'
 
 interface Props {
@@ -8,9 +10,10 @@ interface Props {
   mine: boolean
   first: boolean
   last: boolean
+  meta: ReactNode
 }
 
-export function MessageBubble({ message, mine, first, last }: Props) {
+export function MessageBubble({ message, mine, first, last, meta }: Props) {
   // Your own messages already popped in while they were being sent.
   const [pop] = useState(() => !mine && Date.now() - Date.parse(message.created_at) < 3000)
 
@@ -19,10 +22,14 @@ export function MessageBubble({ message, mine, first, last }: Props) {
       <Bubble variant="outline" className="max-w-full">
         <BubbleContent className="border-dashed text-muted-foreground italic">
           Message deleted
+          {meta && <BubbleMeta mine={false}>{meta}</BubbleMeta>}
         </BubbleContent>
       </Bubble>
     )
   }
-  if (!message.body) return null
-  return <TextBubble text={message.body} mine={mine} first={first} last={last} pop={pop} />
+  // Only files, so there is no bubble to put it in.
+  if (!message.body) return meta && <MessageFooter className="font-normal">{meta}</MessageFooter>
+  return (
+    <TextBubble text={message.body} mine={mine} first={first} last={last} meta={meta} pop={pop} />
+  )
 }
