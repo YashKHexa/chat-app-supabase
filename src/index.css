@@ -5,8 +5,12 @@
 /* src/features/theme puts the dark class on the page. */
 @custom-variant dark (&:is(.dark *));
 
-/* shadcn's token names with Konvo's colours, plus two of our own: online and seen. */
-:root {
+/*
+ * shadcn's token names with Konvo's colours, plus two of our own: online and seen.
+ * Your own bubbles are amber in both themes, so what is in them always uses the light ones.
+ */
+:root,
+[data-slot='bubble'][data-variant='default'] {
   color-scheme: light;
   --radius: 0.75rem;
   --background: #f4f5f7;
@@ -72,9 +76,13 @@
   }
 }
 
-/* Your own bubbles are amber in both themes. */
+/* The colours that have to be different on amber. */
 [data-slot='bubble'][data-variant='default'] {
-  --seen: #1d4ed8;
+  --card: var(--primary);
+  --muted: color-mix(in oklab, var(--primary), var(--primary-foreground) 8%);
+  --muted-foreground: color-mix(in oklab, var(--primary), var(--primary-foreground) 75%);
+  --destructive: var(--primary-foreground);
+  --ring: var(--primary-foreground);
 }
 
 @theme inline {

@@ -42,9 +42,12 @@ export function MessageItem({
   last,
 }: Props) {
   const [editing, setEditing] = useState(false)
+  // Your own messages already popped in while they were being sent.
+  const [pop] = useState(() => !mine && Date.now() - Date.parse(message.created_at) < 3000)
   const name = sender?.display_name ?? 'Deleted user'
   const withSender = showSender && !mine
-  const edited = !!message.edited_at && !message.deleted_at
+  const deleted = !!message.deleted_at
+  const edited = !!message.edited_at && !deleted
 
   return (
     <MessageScrollerItem messageId={message.id} className={first ? 'pt-3' : 'pt-0.5'}>
@@ -57,7 +60,7 @@ export function MessageItem({
       )}
       <MessageRow align={mine ? 'end' : 'start'}>
         {withSender && (
-          <MessageAvatar className="bg-transparent group-has-data-[slot=message-footer]/message:-translate-y-5">
+          <MessageAvatar className="bg-transparent">
             {last && (
               <UserAvatar hue={sender?.hue} name={name} path={sender?.avatar_path} size="sm" />
             )}
@@ -69,14 +72,14 @@ export function MessageItem({
           <MessageHeader className={cn(!(withSender && first) && 'sr-only')}>
             {mine ? 'You' : name}
           </MessageHeader>
-          {message.attachments.map((attachment) => (
-            <AttachmentView key={attachment.path} attachment={attachment} />
-          ))}
-          {editing ? (
-            <EditMessageForm message={message} onDone={() => setEditing(false)} />
-          ) : (
+          {(!editing || message.attachments.length > 0) && (
             <MessageBubble
-              message={message}
+              // While the text is being edited, the files stay where they are.
+              text={editing ? '' : message.body}
+              files={message.attachments.map((attachment) => (
+                <AttachmentView key={attachment.path} attachment={attachment} />
+              ))}
+              deleted={deleted}
               mine={mine}
               first={first}
               last={last}
@@ -85,14 +88,16 @@ export function MessageItem({
                   <MessageMeta
                     time={message.created_at}
                     edited={edited}
-                    receipt={mine && !message.deleted_at ? receipt : undefined}
+                    receipt={mine && !deleted ? receipt : undefined}
                   />
                 )
               }
+              pop={pop}
             />
           )}
+          {editing && <EditMessageForm message={message} onDone={() => setEditing(false)} />}
         </MessageContent>
-        {mine && !message.deleted_at && !editing && (
+        {mine && !deleted && !editing && (
           <MessageMenu message={message} onEdit={() => setEditing(true)} />
         )}
       </MessageRow>

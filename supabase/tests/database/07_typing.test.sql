@@ -22,7 +22,9 @@ insert into public.conversation_members (conversation_id, user_id)
 select 'e0000000-0000-4000-8000-000000000005', id from auth.users
 where id in ('a0000000-0000-4000-8000-000000000001', 'b0000000-0000-4000-8000-000000000002', 'c0000000-0000-4000-8000-000000000003');
 
-create view tests.typing as select topic, payload, private from realtime.messages where event = 'typing';
+create view tests.typing as
+  select topic, payload, private from realtime.messages
+  where event = 'typing' and payload ->> 'conversation_id' = 'e0000000-0000-4000-8000-000000000005';
 
 -- ------------------------------------------------ members
 select tests.sign_in('a0000000-0000-4000-8000-000000000001');

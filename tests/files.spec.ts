@@ -24,6 +24,8 @@ test('files reach members only', async ({ browser }) => {
   await expect(picture).toBeVisible()
   await expect.poll(() => picture.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBe(192)
   await expect(messages(bob).getByText('notes.txt')).toBeVisible()
+  // Everything sent together is in one bubble.
+  await expect(messages(bob).locator('[data-slot=bubble]')).toHaveCount(1)
 
   // Carol knows the exact path, but storage refuses to hand out a link.
   const src = await picture.getAttribute('src')

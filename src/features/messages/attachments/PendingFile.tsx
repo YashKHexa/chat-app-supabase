@@ -24,7 +24,7 @@ export function PendingFile({ file, state, onRemove }: Props) {
     [file],
   )
   return (
-    <Attachment size="sm" state={state} role="listitem" className="max-w-64">
+    <Attachment size="sm" state={state} role="listitem">
       <AttachmentMedia variant={preview ? 'image' : 'icon'}>
         {preview ? (
           <img src={preview} alt="" onLoad={() => URL.revokeObjectURL(preview)} />
