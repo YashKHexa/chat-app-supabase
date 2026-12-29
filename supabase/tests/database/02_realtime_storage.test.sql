@@ -24,28 +24,20 @@ insert into public.conversation_members (conversation_id, user_id, role) values
 -- ------------------------------------------------ receiving
 select tests.sign_in('b0000000-0000-4000-8000-000000000002');
 select ok(private.can_receive_topic('conversation:e0000000-0000-4000-8000-000000000005'), 'a member can join the conversation');
-select ok(private.can_receive_topic('typing:e0000000-0000-4000-8000-000000000005'), 'a member can join typing');
 select ok(private.can_receive_topic('user:b0000000-0000-4000-8000-000000000002'), 'a user can join their own topic');
 select ok(private.can_receive_topic('presence:online'), 'a user can join presence');
 select ok(not private.can_receive_topic('user:a0000000-0000-4000-8000-000000000001'), 'a user cannot join another user''s topic');
 select ok(not private.can_receive_topic('anything-else'), 'unknown topics are refused');
 select tests.sign_in('c0000000-0000-4000-8000-000000000003');
 select ok(not private.can_receive_topic('conversation:e0000000-0000-4000-8000-000000000005'), 'an outsider cannot join the conversation');
-select ok(not private.can_receive_topic('typing:e0000000-0000-4000-8000-000000000005'), 'an outsider cannot join typing');
 
 -- ------------------------------------------------ sending
-select tests.sign_in('b0000000-0000-4000-8000-000000000002', 'typing:e0000000-0000-4000-8000-000000000005');
-select lives_ok($$insert into realtime.messages (topic, extension, private) values (realtime.topic(), 'broadcast', true)$$,
-  'a member can send typing events');
 select tests.sign_in('b0000000-0000-4000-8000-000000000002', 'conversation:e0000000-0000-4000-8000-000000000005');
 select throws_ok($$insert into realtime.messages (topic, extension, private) values (realtime.topic(), 'broadcast', true)$$,
   '42501', null, 'a member cannot fake events on the conversation topic');
 select tests.sign_in('b0000000-0000-4000-8000-000000000002', 'user:b0000000-0000-4000-8000-000000000002');
 select throws_ok($$insert into realtime.messages (topic, extension, private) values (realtime.topic(), 'broadcast', true)$$,
   '42501', null, 'a user cannot send on a user topic');
-select tests.sign_in('c0000000-0000-4000-8000-000000000003', 'typing:e0000000-0000-4000-8000-000000000005');
-select throws_ok($$insert into realtime.messages (topic, extension, private) values (realtime.topic(), 'broadcast', true)$$,
-  '42501', null, 'an outsider cannot send typing events');
 select tests.sign_in('c0000000-0000-4000-8000-000000000003', 'presence:online');
 select lives_ok($$insert into realtime.messages (topic, extension, private) values (realtime.topic(), 'presence', true)$$,
   'a user can share that they are online');

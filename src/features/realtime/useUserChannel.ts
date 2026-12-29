@@ -2,10 +2,11 @@ import { useQueryClient } from '@tanstack/react-query'
 import { useEffect } from 'react'
 import { matchPath, useNavigate } from 'react-router'
 import { toast } from '@/components/ui/toast'
+import { saveTyping } from '@/features/presence/typing'
 import { joinChannel } from './channel'
 import { refresh } from './refresh'
 
-/** Keeps the chat list up to date and reacts to being removed from a group. */
+/** Keeps the chat list up to date, shows who is typing and reacts to being removed from a group. */
 export function useUserChannel(userId: string) {
   const queryClient = useQueryClient()
   const navigate = useNavigate()
@@ -22,6 +23,7 @@ export function useUserChannel(userId: string) {
       setup: (channel) =>
         channel
           .on('broadcast', { event: 'conversation_changed' }, refreshList)
+          .on('broadcast', { event: 'typing' }, ({ payload }) => saveTyping(queryClient, payload))
           .on('broadcast', { event: 'conversation_removed' }, ({ payload }) => {
             const id: string = payload.conversation_id
             const open = matchPath('/c/:id', window.location.pathname)?.params.id

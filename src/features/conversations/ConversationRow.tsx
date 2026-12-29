@@ -1,18 +1,22 @@
 import { cn } from 'cn'
 import { BellOff } from 'lucide-react'
-import { NavLink } from 'react-router'
+import { NavLink, useMatch } from 'react-router'
 import { Item, ItemContent, ItemDescription, ItemMedia, ItemTitle } from '@/components/ui/item'
 import { UserAvatar } from '@/components/UserAvatar'
 import { useMe } from '@/features/auth/session'
 import { useOnlineUsers } from '@/features/presence/online'
+import { useTypists } from '@/features/presence/typing'
 import { formatListDate } from '@/lib/format'
 import type { Conversation } from '@/lib/types'
 import { preview } from './preview'
+import { TypingPreview } from './TypingPreview'
 import { UnreadBadge } from './UnreadBadge'
 
 export function ConversationRow({ conversation }: { conversation: Conversation }) {
   const me = useMe()
   const online = useOnlineUsers()
+  const typists = useTypists(conversation.id)
+  const isOpen = useMatch(`/c/${conversation.id}`)
   const { title, muted, unread_count: unread, other_user_id: other } = conversation
 
   return (
@@ -41,7 +45,11 @@ export function ConversationRow({ conversation }: { conversation: Conversation }
         </ItemTitle>
         <div className="flex items-center gap-2">
           <ItemDescription className={cn('line-clamp-1 flex-1', unread && 'text-foreground')}>
-            {preview(conversation, me.id)}
+            {typists.length > 0 && !isOpen ? (
+              <TypingPreview typists={typists} group={conversation.type === 'group'} />
+            ) : (
+              preview(conversation, me.id)
+            )}
           </ItemDescription>
           {muted && <BellOff className="size-4 text-muted-foreground" aria-label="Muted" />}
           <UnreadBadge count={unread} muted={muted} />

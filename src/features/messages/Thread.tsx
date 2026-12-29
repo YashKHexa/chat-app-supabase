@@ -1,8 +1,8 @@
 import { cn } from 'cn'
 import { useMemo, useState } from 'react'
-import { useMe } from '@/features/auth/session'
 import { useMembers } from '@/features/conversations/queries'
-import { useTyping } from '@/features/presence/useTyping'
+import { useTypists } from '@/features/presence/typing'
+import { useSendTyping } from '@/features/presence/useSendTyping'
 import { hueStyle } from '@/lib/hue'
 import type { Conversation } from '@/lib/types'
 import { addFiles } from './attachments/files'
@@ -15,10 +15,10 @@ import { useConversationChannel } from './useConversationChannel'
 import { useOutbox } from './useOutbox'
 
 export function Thread({ conversation }: { conversation: Conversation }) {
-  const me = useMe()
   const [files, setFiles] = useState<File[]>([])
   const { data: members } = useMembers(conversation.id)
-  const { typing, sendTyping, sendStopped } = useTyping(conversation.id, me.id)
+  const typing = useTypists(conversation.id)
+  const sendTyping = useSendTyping(conversation.id)
   const { outgoing, send, retry, discard } = useOutbox(conversation.id)
   useConversationChannel(conversation.id)
 
@@ -27,7 +27,7 @@ export function Thread({ conversation }: { conversation: Conversation }) {
     [members],
   )
 
-  const typists = typing.flatMap((id) => people.get(id)?.profile ?? [])
+  const typists = typing.flatMap(({ user_id }) => people.get(user_id)?.profile ?? [])
 
   return (
     <section
@@ -61,13 +61,7 @@ export function Thread({ conversation }: { conversation: Conversation }) {
           )}
         </MessageList>
       </div>
-      <Composer
-        files={files}
-        setFiles={setFiles}
-        onSend={send}
-        onTyping={sendTyping}
-        onStopped={sendStopped}
-      />
+      <Composer files={files} setFiles={setFiles} onSend={send} onTyping={sendTyping} />
     </section>
   )
 }

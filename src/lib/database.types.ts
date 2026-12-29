@@ -186,6 +186,9 @@ isOneToOne: false
               "avatar_path": string,"display_name": string,"hue": number,"id": string,"username": string
             }[]
                            },
+"send_typing":
+{ Args: { "p_conversation_id": string,"p_typing": boolean }; Returns: undefined
+                           },
 "set_member_role":
 { Args: { "p_conversation_id": string,"p_role": Database["public"]['Enums']["member_role"],"p_user_id": string }; Returns: undefined
                            },

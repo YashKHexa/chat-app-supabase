@@ -12,11 +12,10 @@ interface Props {
   files: File[]
   setFiles: (files: File[]) => void
   onSend: (body: string, files: File[]) => void
-  onTyping: () => void
-  onStopped: () => void
+  onTyping: (typing: boolean) => void
 }
 
-export function Composer({ files, setFiles, onSend, onTyping, onStopped }: Props) {
+export function Composer({ files, setFiles, onSend, onTyping }: Props) {
   const [text, setText] = useState('')
   const input = useRef<HTMLTextAreaElement>(null)
   const body = text.trim()
@@ -28,14 +27,13 @@ export function Composer({ files, setFiles, onSend, onTyping, onStopped }: Props
     onSend(body, files)
     setText('')
     setFiles([])
-    onStopped()
+    onTyping(false)
     input.current?.focus()
   }
 
   function change(value: string) {
     setText(value)
-    if (value.trim()) onTyping()
-    else onStopped()
+    onTyping(!!value.trim())
   }
 
   return (
