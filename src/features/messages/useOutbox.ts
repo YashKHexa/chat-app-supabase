@@ -5,7 +5,7 @@ import { supabase } from '@/lib/supabase'
 import type { Attachment, Message } from '@/lib/types'
 import { useMe } from '@/features/auth/session'
 import { uploadFile } from './attachments/files'
-import { MESSAGE_COLUMNS, saveMessage } from './queries'
+import { MESSAGE_COLUMNS, saveMessage, useMessages } from './queries'
 
 /** A message that has been written but not confirmed by the server yet. */
 export interface Outgoing {
@@ -37,6 +37,9 @@ export function useOutbox(conversationId: string) {
     staleTime: Infinity,
     gcTime: Infinity,
   })
+  // The message itself can arrive before the answer to the request that sent it.
+  const { data } = useMessages(conversationId)
+  const arrived = ({ id }: Outgoing) => data?.pages.some((page) => page.some((m) => m.id === id))
 
   const deliver = useCallback(
     async (item: Outgoing) => {
@@ -102,5 +105,5 @@ export function useOutbox(conversationId: string) {
     [conversationId, queryClient],
   )
 
-  return { outgoing, send, retry, discard }
+  return { outgoing: outgoing.filter((item) => !arrived(item)), send, retry, discard }
 }

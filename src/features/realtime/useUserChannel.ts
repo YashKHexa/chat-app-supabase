@@ -3,6 +3,7 @@ import { useEffect } from 'react'
 import { matchPath, useNavigate } from 'react-router'
 import { toast } from '@/components/ui/toast'
 import { joinChannel } from './channel'
+import { refresh } from './refresh'
 
 /** Keeps the chat list up to date and reacts to being removed from a group. */
 export function useUserChannel(userId: string) {
@@ -14,10 +15,7 @@ export function useUserChannel(userId: string) {
     let timer: ReturnType<typeof setTimeout> | undefined
     const refreshList = () => {
       clearTimeout(timer)
-      timer = setTimeout(
-        () => void queryClient.invalidateQueries({ queryKey: ['conversations'] }),
-        150,
-      )
+      timer = setTimeout(() => void refresh(queryClient, ['conversations']), 150)
     }
 
     const leave = joinChannel(`user:${userId}`, {
