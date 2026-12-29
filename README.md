@@ -44,6 +44,7 @@ npm run format
 
 ```
 public/                icon, app manifest, service worker
+public/emoji/          names for the emoji picker, from emojibase-data 18.0.0
 src/components/        shared building blocks
 src/components/ui/     shadcn components, set to Konvo's sizes and colours
 src/layout/            page frame

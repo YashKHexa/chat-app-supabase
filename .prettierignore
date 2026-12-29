@@ -1,4 +1,5 @@
 # Written by tools
 package-lock.json
+public/emoji
 skills-lock.json
 src/lib/database.types.ts

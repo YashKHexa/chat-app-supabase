@@ -5,6 +5,7 @@ import { InputGroup, InputGroupAddon, InputGroupTextarea } from '@/components/ui
 import { AttachButton } from './attachments/AttachButton'
 import { addFiles } from './attachments/files'
 import { SelectedFiles } from './attachments/SelectedFiles'
+import { EmojiButton } from './emoji/EmojiButton'
 import { isSendKey } from './keys'
 
 interface Props {
@@ -48,8 +49,9 @@ export function Composer({ files, setFiles, onSend, onTyping, onStopped }: Props
           onRemove={(file) => setFiles(files.filter((other) => other !== file))}
         />
         <InputGroup>
-          <InputGroupAddon className="self-end">
+          <InputGroupAddon className="gap-1 self-end">
             <AttachButton onPick={(added) => setFiles(addFiles(files, added))} />
+            <EmojiButton input={input} />
           </InputGroupAddon>
           <InputGroupTextarea
             ref={input}

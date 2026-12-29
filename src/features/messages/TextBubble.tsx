@@ -1,7 +1,7 @@
 import { cn } from 'cn'
 import { Bubble, BubbleContent } from '@/components/ui/bubble'
 import { BubbleTail } from './BubbleTail'
-import { isEmojiOnly } from './emoji'
+import { isEmojiOnly } from './emoji/isEmojiOnly'
 import { MessageText } from './MessageText'
 
 interface Props {
