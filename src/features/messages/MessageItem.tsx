@@ -46,7 +46,9 @@ export function MessageItem({ message, sender, mine, showSender, day, first, las
       <MessageRow align={mine ? 'end' : 'start'}>
         {withSender && (
           <MessageAvatar className="bg-transparent group-has-data-[slot=message-footer]/message:-translate-y-5">
-            {last && <UserAvatar name={name} path={sender?.avatar_path} size="sm" />}
+            {last && (
+              <UserAvatar hue={sender?.hue} name={name} path={sender?.avatar_path} size="sm" />
+            )}
           </MessageAvatar>
         )}
         <MessageContent

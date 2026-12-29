@@ -51,7 +51,19 @@
   --online: #43c384;
 }
 
+/* The chat area, in a soft tint of the person's or group's colour. */
+@utility bg-chat {
+  --border: oklch(0.84 0.05 var(--hue));
+  background-color: oklch(0.93 0.035 var(--hue));
+  @variant dark {
+    --border: oklch(0.38 0.05 var(--hue));
+    background-color: oklch(0.25 0.04 var(--hue));
+  }
+}
+
 @theme inline {
+  /* A person's or group's own colour. White text is readable on it for every hue. */
+  --color-person: oklch(0.52 0.13 var(--hue));
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);

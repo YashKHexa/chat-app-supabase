@@ -27,7 +27,7 @@ export function PersonButton({ person, selected, disabled, onClick }: Props) {
       className="text-left hover:bg-muted disabled:opacity-50"
     >
       <ItemMedia>
-        <UserAvatar name={person.display_name} path={person.avatar_path} />
+        <UserAvatar hue={person.hue} name={person.display_name} path={person.avatar_path} />
       </ItemMedia>
       <ItemContent className="min-w-0">
         <ItemTitle>{person.display_name}</ItemTitle>

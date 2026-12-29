@@ -32,6 +32,7 @@ export function ThreadHeader({ conversation, memberCount }: Props) {
         <ArrowLeft />
       </IconButton>
       <UserAvatar
+        hue={conversation.hue}
         name={title}
         path={conversation.avatar_path}
         online={isOnline}

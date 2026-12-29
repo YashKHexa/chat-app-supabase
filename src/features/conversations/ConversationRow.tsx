@@ -22,6 +22,7 @@ export function ConversationRow({ conversation }: { conversation: Conversation }
     >
       <ItemMedia>
         <UserAvatar
+          hue={conversation.hue}
           name={title}
           path={conversation.avatar_path}
           online={!!other && online.has(other)}

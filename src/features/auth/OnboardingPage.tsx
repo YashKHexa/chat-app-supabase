@@ -38,6 +38,7 @@ export function OnboardingPage() {
           <form onSubmit={submit}>
             <FieldGroup>
               <AvatarPicker
+                hue={me.hue}
                 name={name || '?'}
                 path={me.avatar_path}
                 folder={me.id}

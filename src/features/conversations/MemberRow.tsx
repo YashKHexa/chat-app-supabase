@@ -31,6 +31,7 @@ export function MemberRow({
     <Item className="px-0">
       <ItemMedia>
         <UserAvatar
+          hue={profile.hue}
           name={profile.display_name}
           path={profile.avatar_path}
           online={online.has(profile.id)}

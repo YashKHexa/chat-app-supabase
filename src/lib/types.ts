@@ -3,7 +3,10 @@ import type { Database } from './database.types'
 type Tables = Database['public']['Tables']
 
 export type Profile = Tables['profiles']['Row']
-export type PersonSummary = Pick<Profile, 'id' | 'username' | 'display_name' | 'avatar_path'>
+export type PersonSummary = Pick<
+  Profile,
+  'id' | 'username' | 'display_name' | 'avatar_path' | 'hue'
+>
 export type MemberRole = Database['public']['Enums']['member_role']
 
 /** One row of list_conversations(). The generated type cannot tell which columns may be null. */
@@ -12,6 +15,8 @@ export interface Conversation {
   type: Database['public']['Enums']['conversation_type']
   title: string
   avatar_path: string | null
+  /** The colour. Null when the other person deleted their account. */
+  hue: number | null
   last_message_at: string
   my_role: MemberRole
   muted: boolean

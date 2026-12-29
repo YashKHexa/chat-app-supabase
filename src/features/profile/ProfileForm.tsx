@@ -27,6 +27,7 @@ export function ProfileForm() {
     <form onSubmit={submit}>
       <FieldGroup>
         <AvatarPicker
+          hue={me.hue}
           name={me.display_name}
           path={me.avatar_path}
           folder={me.id}

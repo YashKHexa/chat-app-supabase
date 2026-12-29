@@ -1,8 +1,10 @@
+import { cn } from 'cn'
 import { useMemo, useState } from 'react'
 import { useMe } from '@/features/auth/session'
 import { useMembers } from '@/features/conversations/queries'
 import { TypingStatus } from '@/features/presence/TypingStatus'
 import { useTyping } from '@/features/presence/useTyping'
+import { hueStyle } from '@/lib/hue'
 import type { Conversation } from '@/lib/types'
 import { addFiles } from './attachments/files'
 import { Composer } from './Composer'
@@ -28,7 +30,8 @@ export function Thread({ conversation }: { conversation: Conversation }) {
   return (
     <section
       aria-label={conversation.title}
-      className="flex h-full flex-col"
+      style={hueStyle(conversation.hue)}
+      className={cn('flex h-full flex-col', conversation.hue != null && 'bg-chat')}
       onDragOver={(event) => event.preventDefault()}
       onDrop={(event) => {
         event.preventDefault()

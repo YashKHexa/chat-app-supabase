@@ -19,7 +19,7 @@ export function useMembers(conversationId: string) {
     queryFn: async () => {
       const { data, error } = await supabase
         .from('conversation_members')
-        .select('user_id, role, profile:profiles(id, username, display_name, avatar_path)')
+        .select('user_id, role, profile:profiles(id, username, display_name, avatar_path, hue)')
         .eq('conversation_id', conversationId)
         .order('joined_at')
       if (error) throw error

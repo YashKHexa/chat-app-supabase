@@ -51,14 +51,14 @@ isOneToOne: false
                   ]
                 },"conversations": {
                   Row: {
-                    "avatar_path": string | null,"created_at": string,"created_by": string | null,"direct_key": string | null,"id": string,"last_message_at": string,"title": string | null,"type": Database["public"]['Enums']["conversation_type"]
+                    "avatar_path": string | null,"created_at": string,"created_by": string | null,"direct_key": string | null,"hue": number,"id": string,"last_message_at": string,"title": string | null,"type": Database["public"]['Enums']["conversation_type"]
                   }
                   ComputedFields: never
                   Insert: {
-                    "avatar_path"?: string | null,"created_at"?: string,"created_by"?: string | null,"direct_key"?: string | null,"id"?: string,"last_message_at"?: string,"title"?: string | null,"type": Database["public"]['Enums']["conversation_type"]
+                    "avatar_path"?: string | null,"created_at"?: string,"created_by"?: string | null,"direct_key"?: string | null,"hue"?: number,"id"?: string,"last_message_at"?: string,"title"?: string | null,"type": Database["public"]['Enums']["conversation_type"]
                   }
                   Update: {
-                    "avatar_path"?: string | null,"created_at"?: string,"created_by"?: string | null,"direct_key"?: string | null,"id"?: string,"last_message_at"?: string,"title"?: string | null,"type"?: Database["public"]['Enums']["conversation_type"]
+                    "avatar_path"?: string | null,"created_at"?: string,"created_by"?: string | null,"direct_key"?: string | null,"hue"?: number,"id"?: string,"last_message_at"?: string,"title"?: string | null,"type"?: Database["public"]['Enums']["conversation_type"]
                   }
                   Relationships: [
                     {
@@ -97,14 +97,14 @@ isOneToOne: false
                   ]
                 },"profiles": {
                   Row: {
-                    "avatar_path": string | null,"created_at": string,"display_name": string,"id": string,"last_seen_at": string,"onboarded_at": string | null,"username": string
+                    "avatar_path": string | null,"created_at": string,"display_name": string,"hue": number,"id": string,"last_seen_at": string,"onboarded_at": string | null,"username": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "avatar_path"?: string | null,"created_at"?: string,"display_name": string,"id": string,"last_seen_at"?: string,"onboarded_at"?: string | null,"username": string
+                    "avatar_path"?: string | null,"created_at"?: string,"display_name": string,"hue"?: number,"id": string,"last_seen_at"?: string,"onboarded_at"?: string | null,"username": string
                   }
                   Update: {
-                    "avatar_path"?: string | null,"created_at"?: string,"display_name"?: string,"id"?: string,"last_seen_at"?: string,"onboarded_at"?: string | null,"username"?: string
+                    "avatar_path"?: string | null,"created_at"?: string,"display_name"?: string,"hue"?: number,"id"?: string,"last_seen_at"?: string,"onboarded_at"?: string | null,"username"?: string
                   }
                   Relationships: [
                     
@@ -158,7 +158,7 @@ isOneToOne: false
                            },
 "list_conversations":
 { Args: Record<PropertyKey, never>; Returns: {
-              "avatar_path": string,"id": string,"last_message_at": string,"last_message_attachments": number,"last_message_body": string,"last_message_deleted": boolean,"last_message_sender_id": string,"last_message_sender_name": string,"muted": boolean,"my_role": Database["public"]['Enums']["member_role"],"other_last_seen_at": string,"other_user_id": string,"other_username": string,"title": string,"type": Database["public"]['Enums']["conversation_type"],"unread_count": number
+              "avatar_path": string,"hue": number,"id": string,"last_message_at": string,"last_message_attachments": number,"last_message_body": string,"last_message_deleted": boolean,"last_message_sender_id": string,"last_message_sender_name": string,"muted": boolean,"my_role": Database["public"]['Enums']["member_role"],"other_last_seen_at": string,"other_user_id": string,"other_username": string,"title": string,"type": Database["public"]['Enums']["conversation_type"],"unread_count": number
             }[]
                            },
 "list_orphaned_attachments":
@@ -180,7 +180,7 @@ isOneToOne: false
                            },
 "search_people":
 { Args: { "p_query": string }; Returns: {
-              "avatar_path": string,"display_name": string,"id": string,"username": string
+              "avatar_path": string,"display_name": string,"hue": number,"id": string,"username": string
             }[]
                            },
 "set_member_role":
