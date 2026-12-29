@@ -8,10 +8,11 @@ interface Props {
   name: string
   path: string | null
   folder: string
+  group?: boolean
   onSave: (path: string) => Promise<unknown>
 }
 
-export function AvatarPicker({ name, path, folder, onSave }: Props) {
+export function AvatarPicker({ name, path, folder, group, onSave }: Props) {
   const input = useRef<HTMLInputElement>(null)
   const [busy, setBusy] = useState(false)
 
@@ -31,7 +32,7 @@ export function AvatarPicker({ name, path, folder, onSave }: Props) {
 
   return (
     <div className="flex items-center gap-4">
-      <UserAvatar name={name} path={path} size="lg" />
+      <UserAvatar name={name} path={path} size="lg" group={group} />
       <BusyButton variant="outline" busy={busy} onClick={() => input.current?.click()}>
         {path ? 'Change picture' : 'Add a picture'}
       </BusyButton>

@@ -16,7 +16,7 @@ export function GroupHeader({ conversation }: { conversation: Conversation }) {
   if (conversation.my_role === 'member') {
     return (
       <div className="flex items-center gap-4">
-        <UserAvatar name={conversation.title} path={conversation.avatar_path} size="lg" />
+        <UserAvatar name={conversation.title} path={conversation.avatar_path} size="lg" group />
         <p className="min-w-0 text-base font-medium break-words">{conversation.title}</p>
       </div>
     )
@@ -36,6 +36,7 @@ export function GroupHeader({ conversation }: { conversation: Conversation }) {
         name={conversation.title}
         path={conversation.avatar_path}
         folder={`groups/${conversation.id}`}
+        group
         onSave={(avatar_path) => update.mutateAsync({ avatar_path })}
       />
       <form onSubmit={rename} className="flex items-end gap-2">

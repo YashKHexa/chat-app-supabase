@@ -31,7 +31,12 @@ export function ThreadHeader({ conversation, memberCount }: Props) {
       <IconButton label="Back to chats" className="md:hidden" onClick={() => void navigate('/')}>
         <ArrowLeft />
       </IconButton>
-      <UserAvatar name={title} path={conversation.avatar_path} online={isOnline} />
+      <UserAvatar
+        name={title}
+        path={conversation.avatar_path}
+        online={isOnline}
+        group={conversation.type === 'group'}
+      />
       <div className="min-w-0 flex-1">
         <h2 className="truncate font-semibold">{title}</h2>
         <p className="min-h-5 truncate text-sm text-muted-foreground">{status}</p>

@@ -25,6 +25,7 @@ export function ConversationRow({ conversation }: { conversation: Conversation }
           name={title}
           path={conversation.avatar_path}
           online={!!other && online.has(other)}
+          group={conversation.type === 'group'}
         />
       </ItemMedia>
       <ItemContent className="min-w-0">
