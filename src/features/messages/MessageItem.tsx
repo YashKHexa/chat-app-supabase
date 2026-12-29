@@ -61,7 +61,7 @@ export function MessageItem({ message, sender, mine, showSender, day, first, las
           {editing ? (
             <EditMessageForm message={message} onDone={() => setEditing(false)} />
           ) : (
-            <MessageBubble message={message} mine={mine} />
+            <MessageBubble message={message} mine={mine} first={first} last={last} />
           )}
           {(last || edited) && (
             <MessageFooter className="font-normal tabular-nums">

@@ -1,9 +1,8 @@
-import { Bubble, BubbleContent } from '@/components/ui/bubble'
 import { Button } from '@/components/ui/button'
 import { Message, MessageContent, MessageFooter } from '@/components/ui/message'
 import { MessageScrollerItem } from '@/components/ui/message-scroller'
 import { PendingFile } from './attachments/PendingFile'
-import { MessageText } from './MessageText'
+import { TextBubble } from './TextBubble'
 import type { Outgoing } from './useOutbox'
 
 interface Props {
@@ -21,13 +20,7 @@ export function OutgoingItem({ item, onRetry, onDiscard }: Props) {
           {item.files.map((file, i) => (
             <PendingFile key={i} file={file} state={item.error ? 'error' : 'uploading'} />
           ))}
-          {item.body && (
-            <Bubble variant="tinted" className="max-w-full opacity-70">
-              <BubbleContent>
-                <MessageText>{item.body}</MessageText>
-              </BubbleContent>
-            </Bubble>
-          )}
+          {item.body && <TextBubble text={item.body} mine first last pop className="opacity-70" />}
           {item.error ? (
             <MessageFooter role="alert" className="flex-wrap text-destructive">
               Not sent. {item.error}
