@@ -9,7 +9,7 @@ function describe(names: string[]) {
 /** Keeps its height when empty, so the messages above do not move. */
 export function TypingStatus({ names }: { names: string[] }) {
   return (
-    <div aria-live="polite" className="h-6 px-4">
+    <div aria-live="polite" className="mx-auto h-6 w-full max-w-4xl px-4">
       {names.length > 0 && (
         <Marker>
           <MarkerContent className="shimmer truncate">{describe(names)}</MarkerContent>

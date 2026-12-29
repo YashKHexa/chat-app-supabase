@@ -51,12 +51,15 @@
   --online: #43c384;
 }
 
-/* The chat area, in a soft tint of the person's or group's colour. */
+/* The chat area, in the person's or group's colour. The messages sit on a calmer panel in the middle. */
 @utility bg-chat {
   --border: oklch(0.84 0.05 var(--hue));
+  --panel: oklch(0.97 0.014 var(--hue));
+  background: linear-gradient(var(--panel), var(--panel)) center / min(100%, 58rem) no-repeat;
   background-color: oklch(0.93 0.035 var(--hue));
   @variant dark {
     --border: oklch(0.38 0.05 var(--hue));
+    --panel: oklch(0.19 0.02 var(--hue));
     background-color: oklch(0.25 0.04 var(--hue));
   }
 }
